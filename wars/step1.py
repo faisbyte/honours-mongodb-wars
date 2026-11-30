@@ -190,7 +190,29 @@ def fig_sum_check(df, secs, out, n_boot=20_000, seed=1):
         fa = np.searchsorted(np.sort(a), grid, side="right") / len(a)
         fb = np.searchsorted(np.sort(b), grid, side="right") / len(b)
         return float(np.max(np.abs(fa - fb)))
-    return {"median_slack_ms": slack,
+
+    # Four-node model: majority = 3 of {P, Rd_1, Rd_2, Rd_3}. P (primary's
+    # own flush) is not on the wire, so draw it from the pooled secondary
+    # Rd distribution, which the independence test supports.
+    srt = np.sort(rd, axis=1)
+    d3_meas = srt[:, 2]
+    over_d3 = float(np.mean(ok["C"].to_numpy() > d3_meas + slack + 0.2))
+    pooled = rd.ravel()
+    rows = rd[rng.integers(0, len(rd), n_boot)]
+    s = np.sort(rows, axis=1)
+    P = pooled[rng.integers(0, len(pooled), n_boot)]
+    four = np.maximum(s[:, 1], np.minimum(P, s[:, 2])) + slack
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    ecdf_line(ax, ok["C"], "#ff7f0e", "C measured")
+    ecdf_line(ax, pd.Series(joint), "#9467bd", "3 secondaries only", ls="--")
+    ecdf_line(ax, pd.Series(four), "#2ca02c", "4-node model (with P)", ls=":")
+    finish(ax, "Sum check: does the primary's flush explain C?",
+           "ms after write sent (log)")
+    save(fig, out / "fig1f_four_node.png")
+    extra = {"share_C_after_d3": over_d3,
+             "ks_four_node_vs_C": ks(four, ok["C"].to_numpy())}
+    return {**extra,
+            "median_slack_ms": slack,
             "ks_joint_vs_C": ks(joint, ok["C"].to_numpy()),
             "ks_independent_vs_C": ks(indep, ok["C"].to_numpy())}
 

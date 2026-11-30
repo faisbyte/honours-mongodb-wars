@@ -26,6 +26,7 @@ Usage:
 """
 
 from __future__ import annotations
+from bson.codec_options import DatetimeConversion
 
 import argparse
 import json
@@ -50,7 +51,8 @@ except ImportError:  # snappy and zstd need it; zlib does not
 OP_MSG, OP_COMPRESSED, OP_REPLY, OP_QUERY = 2013, 2012, 1, 2004
 KNOWN_OPCODES = {OP_MSG, OP_COMPRESSED, OP_REPLY, OP_QUERY}
 MAX_MSG = 48 * 1024 * 1024
-CODEC = CodecOptions(tz_aware=False)
+CODEC = CodecOptions(tz_aware=False,
+                     datetime_conversion=DatetimeConversion.DATETIME_AUTO)
 
 COMMIT_KEYS = ("lastOpCommitted", "lastCommittedOpTime")
 POSITION_KEYS = ("appliedOpTime", "durableOpTime", "writtenOpTime", "opTime")

@@ -5,6 +5,7 @@ pandas==3.0.5
 pyarrow==25.0.1
 matplotlib==3.11.1
 numpy==2.5.3
+scipy                 # pandas needs it for Spearman correlations
 # Step 1 (packet decoding)
 dpkt>=1.9.8
 cramjam>=2.8          # snappy and zstd, for compressed node-to-node messages

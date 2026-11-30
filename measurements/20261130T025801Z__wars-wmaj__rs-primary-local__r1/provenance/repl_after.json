@@ -1,0 +1,339 @@
+{
+  "captured_ns": 1796007603082607000,
+  "replSetGetStatus": {
+    "set": "rs0",
+    "date": "2026-11-30 03:00:03.083000",
+    "myState": 1,
+    "term": 13932,
+    "syncSourceHost": "",
+    "syncSourceId": -1,
+    "heartbeatIntervalMillis": 2000,
+    "majorityVoteCount": 3,
+    "writeMajorityCount": 3,
+    "votingMembersCount": 4,
+    "writableVotingMembersCount": 4,
+    "optimes": {
+      "lastCommittedOpTime": {
+        "ts": "Timestamp(1796007601, 9)",
+        "t": 13932
+      },
+      "lastCommittedWallTime": "2026-11-30 03:00:01.844000",
+      "readConcernMajorityOpTime": {
+        "ts": "Timestamp(1796007601, 9)",
+        "t": 13932
+      },
+      "appliedOpTime": {
+        "ts": "Timestamp(1796007601, 9)",
+        "t": 13932
+      },
+      "durableOpTime": {
+        "ts": "Timestamp(1796007601, 9)",
+        "t": 13932
+      },
+      "writtenOpTime": {
+        "ts": "Timestamp(1796007601, 9)",
+        "t": 13932
+      },
+      "lastAppliedWallTime": "2026-11-30 03:00:01.844000",
+      "lastDurableWallTime": "2026-11-30 03:00:01.844000",
+      "lastWrittenWallTime": "2026-11-30 03:00:01.844000"
+    },
+    "lastStableRecoveryTimestamp": "Timestamp(1796007547, 6)",
+    "electionCandidateMetrics": {
+      "lastElectionReason": "electionTimeout",
+      "lastElectionDate": "2026-11-30 02:51:18.054000",
+      "electionTerm": 13932,
+      "lastCommittedOpTimeAtElection": {
+        "ts": "Timestamp(0, 0)",
+        "t": -1
+      },
+      "lastSeenWrittenOpTimeAtElection": {
+        "ts": "Timestamp(1792499530, 1)",
+        "t": 13931
+      },
+      "lastSeenOpTimeAtElection": {
+        "ts": "Timestamp(1792499530, 1)",
+        "t": 13931
+      },
+      "numVotesNeeded": 3,
+      "priorityAtElection": 10.0,
+      "electionTimeoutMillis": 10000,
+      "numCatchUpOps": 0,
+      "newTermStartDate": "2026-11-30 02:51:18.073000",
+      "wMajorityWriteAvailabilityDate": "2026-11-30 02:51:18.098000"
+    },
+    "members": [
+      {
+        "_id": 0,
+        "name": "127.0.0.1:27017",
+        "health": 1.0,
+        "state": 1,
+        "stateStr": "PRIMARY",
+        "uptime": 537,
+        "optime": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeDate": "2026-11-30 03:00:01",
+        "optimeWritten": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeWrittenDate": "2026-11-30 03:00:01",
+        "lastAppliedWallTime": "2026-11-30 03:00:01.844000",
+        "lastDurableWallTime": "2026-11-30 03:00:01.844000",
+        "lastWrittenWallTime": "2026-11-30 03:00:01.844000",
+        "syncSourceHost": "",
+        "syncSourceId": -1,
+        "infoMessage": "",
+        "electionTime": "Timestamp(1796007078, 1)",
+        "electionDate": "2026-11-30 02:51:18",
+        "configVersion": 25,
+        "configTerm": 13932,
+        "self": true,
+        "lastHeartbeatMessage": ""
+      },
+      {
+        "_id": 1,
+        "name": "127.0.0.1:27018",
+        "health": 1.0,
+        "state": 2,
+        "stateStr": "SECONDARY",
+        "uptime": 535,
+        "optime": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeDurable": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeWritten": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeDate": "2026-11-30 03:00:01",
+        "optimeDurableDate": "2026-11-30 03:00:01",
+        "optimeWrittenDate": "2026-11-30 03:00:01",
+        "lastAppliedWallTime": "2026-11-30 03:00:01.844000",
+        "lastDurableWallTime": "2026-11-30 03:00:01.844000",
+        "lastWrittenWallTime": "2026-11-30 03:00:01.844000",
+        "lastHeartbeat": "2026-11-30 03:00:02.233000",
+        "lastHeartbeatRecv": "2026-11-30 03:00:02.189000",
+        "pingMs": 0,
+        "lastHeartbeatMessage": "",
+        "syncSourceHost": "127.0.0.1:27017",
+        "syncSourceId": 0,
+        "infoMessage": "",
+        "configVersion": 25,
+        "configTerm": 13932
+      },
+      {
+        "_id": 2,
+        "name": "127.0.0.1:27019",
+        "health": 1.0,
+        "state": 2,
+        "stateStr": "SECONDARY",
+        "uptime": 535,
+        "optime": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeDurable": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeWritten": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeDate": "2026-11-30 03:00:01",
+        "optimeDurableDate": "2026-11-30 03:00:01",
+        "optimeWrittenDate": "2026-11-30 03:00:01",
+        "lastAppliedWallTime": "2026-11-30 03:00:01.844000",
+        "lastDurableWallTime": "2026-11-30 03:00:01.844000",
+        "lastWrittenWallTime": "2026-11-30 03:00:01.844000",
+        "lastHeartbeat": "2026-11-30 03:00:02.233000",
+        "lastHeartbeatRecv": "2026-11-30 03:00:02.185000",
+        "pingMs": 0,
+        "lastHeartbeatMessage": "",
+        "syncSourceHost": "127.0.0.1:27017",
+        "syncSourceId": 0,
+        "infoMessage": "",
+        "configVersion": 25,
+        "configTerm": 13932
+      },
+      {
+        "_id": 3,
+        "name": "127.0.0.1:27020",
+        "health": 1.0,
+        "state": 2,
+        "stateStr": "SECONDARY",
+        "uptime": 535,
+        "optime": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeDurable": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeWritten": {
+          "ts": "Timestamp(1796007601, 9)",
+          "t": 13932
+        },
+        "optimeDate": "2026-11-30 03:00:01",
+        "optimeDurableDate": "2026-11-30 03:00:01",
+        "optimeWrittenDate": "2026-11-30 03:00:01",
+        "lastAppliedWallTime": "2026-11-30 03:00:01.844000",
+        "lastDurableWallTime": "2026-11-30 03:00:01.844000",
+        "lastWrittenWallTime": "2026-11-30 03:00:01.844000",
+        "lastHeartbeat": "2026-11-30 03:00:02.233000",
+        "lastHeartbeatRecv": "2026-11-30 03:00:02.231000",
+        "pingMs": 0,
+        "lastHeartbeatMessage": "",
+        "syncSourceHost": "127.0.0.1:27017",
+        "syncSourceId": 0,
+        "infoMessage": "",
+        "configVersion": 25,
+        "configTerm": 13932
+      }
+    ],
+    "ok": 1.0,
+    "$clusterTime": {
+      "clusterTime": "Timestamp(1796007601, 9)",
+      "signature": {
+        "hash": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "keyId": 0
+      }
+    },
+    "operationTime": "Timestamp(1796007601, 9)"
+  },
+  "replSetGetConfig": {
+    "config": {
+      "_id": "rs0",
+      "version": 25,
+      "term": 13932,
+      "members": [
+        {
+          "_id": 0,
+          "host": "127.0.0.1:27017",
+          "arbiterOnly": false,
+          "buildIndexes": true,
+          "hidden": false,
+          "priority": 10.0,
+          "tags": {},
+          "secondaryDelaySecs": 0,
+          "votes": 1
+        },
+        {
+          "_id": 1,
+          "host": "127.0.0.1:27018",
+          "arbiterOnly": false,
+          "buildIndexes": true,
+          "hidden": false,
+          "priority": 1.0,
+          "tags": {},
+          "secondaryDelaySecs": 0,
+          "votes": 1
+        },
+        {
+          "_id": 2,
+          "host": "127.0.0.1:27019",
+          "arbiterOnly": false,
+          "buildIndexes": true,
+          "hidden": false,
+          "priority": 1.0,
+          "tags": {},
+          "secondaryDelaySecs": 0,
+          "votes": 1
+        },
+        {
+          "_id": 3,
+          "host": "127.0.0.1:27020",
+          "arbiterOnly": false,
+          "buildIndexes": true,
+          "hidden": false,
+          "priority": 1.0,
+          "tags": {},
+          "secondaryDelaySecs": 0,
+          "votes": 1
+        }
+      ],
+      "protocolVersion": 1,
+      "writeConcernMajorityJournalDefault": true,
+      "settings": {
+        "chainingAllowed": false,
+        "heartbeatIntervalMillis": 2000,
+        "heartbeatTimeoutSecs": 10,
+        "electionTimeoutMillis": 10000,
+        "catchUpTimeoutMillis": -1,
+        "catchUpTakeoverDelayMillis": 30000,
+        "getLastErrorModes": {},
+        "getLastErrorDefaults": {
+          "w": 1,
+          "wtimeout": 0
+        },
+        "replicaSetId": "6a8bb9aef5b4d624ff19a40d"
+      }
+    },
+    "ok": 1.0,
+    "$clusterTime": {
+      "clusterTime": "Timestamp(1796007601, 9)",
+      "signature": {
+        "hash": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "keyId": 0
+      }
+    },
+    "operationTime": "Timestamp(1796007601, 9)"
+  },
+  "hello": {
+    "topologyVersion": {
+      "processId": "6b0ce49a96c72eb08a840373",
+      "counter": 6
+    },
+    "hosts": [
+      "127.0.0.1:27017",
+      "127.0.0.1:27018",
+      "127.0.0.1:27019",
+      "127.0.0.1:27020"
+    ],
+    "setName": "rs0",
+    "setVersion": 25,
+    "isWritablePrimary": true,
+    "secondary": false,
+    "primary": "127.0.0.1:27017",
+    "me": "127.0.0.1:27017",
+    "electionId": "7fffffff000000000000366c",
+    "lastWrite": {
+      "opTime": {
+        "ts": "Timestamp(1796007601, 9)",
+        "t": 13932
+      },
+      "lastWriteDate": "2026-11-30 03:00:01",
+      "majorityOpTime": {
+        "ts": "Timestamp(1796007601, 9)",
+        "t": 13932
+      },
+      "majorityWriteDate": "2026-11-30 03:00:01"
+    },
+    "maxBsonObjectSize": 16777216,
+    "maxMessageSizeBytes": 48000000,
+    "maxWriteBatchSize": 100000,
+    "localTime": "2026-11-30 03:00:03.083000",
+    "logicalSessionTimeoutMinutes": 30,
+    "connectionId": 179,
+    "minWireVersion": 0,
+    "maxWireVersion": 28,
+    "readOnly": false,
+    "ok": 1.0,
+    "$clusterTime": {
+      "clusterTime": "Timestamp(1796007601, 9)",
+      "signature": {
+        "hash": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "keyId": 0
+      }
+    },
+    "operationTime": "Timestamp(1796007601, 9)"
+  }
+}

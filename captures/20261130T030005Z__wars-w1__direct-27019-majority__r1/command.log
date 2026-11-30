@@ -1,0 +1,16 @@
+[run] /Users/faisalnaveed/Documents/honours-mongodb-wars/measurements/20261130T030010Z__wars-w1__direct-27019-majority__r1
+[run] calibration written
+[run] mode=isolated, 1 reader thread(s) + 1 writer, 120.0s
+[run] 100 writes, 19773 reads
+[run] 200 writes, 39490 reads
+[run] 300 writes, 59250 reads
+[run] 400 writes, 79065 reads
+[run] 501 writes, 98934 reads
+[run] 601 writes, 118680 reads
+[run] 701 writes, 138459 reads
+[run] 801 writes, 158289 reads
+[run] 902 writes, 178043 reads
+[run] 1002 writes, 197841 reads
+[run] 1102 writes, 217773 reads
+[run] 1202 writes, 237241 reads
+[run] done: 1203 writes, 237242 reads -> /Users/faisalnaveed/Documents/honours-mongodb-wars/measurements/20261130T030010Z__wars-w1__direct-27019-majority__r1

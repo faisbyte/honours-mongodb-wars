@@ -1,0 +1,31 @@
+{
+  "python": "3.14.4 (main, Apr  7 2026, 13:13:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "python_executable": "/Users/faisalnaveed/Documents/honours-mongodb-wars/.venv/bin/python",
+  "pymongo": "4.18.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpu_count": 12,
+  "hostname": "MacBook-Pro-154.local",
+  "tz": "AEDT+1100",
+  "cwd": "/Users/faisalnaveed/Documents/honours-mongodb-wars",
+  "sysctl_cpu": {
+    "cmd": "sysctl -n machdep.cpu.brand_string",
+    "rc": 0,
+    "stdout": "Apple M2 Pro",
+    "stderr": ""
+  },
+  "power": "AC",
+  "power_source": {
+    "cmd": "pmset -g batt",
+    "rc": 0,
+    "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23330915)\t100%; charged; 0:00 remaining present: true",
+    "stderr": ""
+  },
+  "clock_sync": {
+    "cmd": "sntp -d time.apple.com",
+    "rc": 0,
+    "stdout": "sntp_exchange {\n        result: 0 (Success)\n        header: 24 (li:0 vn:4 mode:4)\n       stratum: 01 (1)\n          poll: 03 (8)\n     precision: FFFFFFEC (9.536743e-07)\n         delay: 0000.0000 (0.000000000)\n    dispersion: 0000.000E (0.000213623)\n           ref: 47505373 (\"GPSs\")\n         t_ref: EEB7663A.810210BD (4004996666.503937765)\n            t1: EEB76641.D99BB278 (4004996673.850031999)\n            t2: EEB76641.DBDCAD92 (4004996673.858836029)\n            t3: EEB76641.DBDD83AA (4004996673.858848790)\n            t4: EEB76641.DD31A8EF (4004996673.864038999)\n        offset: 0000000000000000.00766AEA80000000 (0.001806910)\n         delay: 0000000000000000.0395205F00000000 (0.013994239)\n          mean: 00000000EEB76641.DBDD189E00000000 (4004996673.858842373)\n         error: 0000000000000000.000E000000000000 (0.000213623)\n          addr: 17.253.66.45\n}\nsntp_exchange {\n        result: 0 (Success)\n        header: 24 (li:0 vn:4 mode:4)\n       stratum: 01 (1)\n          poll: 03 (8)\n     precision: FFFFFFEC (9.536743e-07)\n         delay: 0000.0000 (0.000000000)\n    dispersion: 0000.000E (0.000213623)\n           ref: 47505373 (\"GPSs\")\n         t_ref: EEB7663A.810210BD (4004996666.503937765)\n            t1: EEB76641.DE159817 (4004996673.867516999)\n            t2: EEB76641.E0A64E56 (4004996673.877537628)\n            t3: EEB76641.E0A73328 (4004996673.877551266)\n            t4: EEB76641.E18E8640 (4004996673.881080999)\n        offset: 0000000000000000.00D4B19380000000 (0.003245448)\n         delay: 0000000000000000.0378095700000000 (0.013550361)\n          mean: 00000000EEB76641.E0A6C0BF00000000 (4004996673.877544403)\n         error: 0000000000000000.000E000000000000 (0.000213623)\n          addr: 17.253.66.45\n}\nsntp_exchange {\n        result: 0 (Success)\n        header: 24 (li:0 vn:4 mode:4)\n       stratum: 01 (1)\n          poll: 03 (8)\n     precision: FFFFFFEC (9.536743e-07)\n         delay: 0000.0000 (0.000000000)\n    dispersion: 0000.000E (0.000213623)\n           ref: 47505373 (\"GPSs\")\n         t_ref: EEB7663A.962974BB (4004996666.586570068)\n            t1: EEB76641.E26698BB (4004996673.884377999)\n            t2: EEB76641.E485CFC9 (4004996673.892666803)\n            t3: EEB76641.E486B95D (4004996673.892680726)\n            t4: EEB76641.E5611BA3 (4004996673.896012999)\n        offset: 0000000000000000.00A26A6400000000 (0.002478265)\n         delay: 0000000000000000.02F9995400000000 (0.011621078)\n          mean: 00000000EEB76641.E486449300000000 (4004996673.892673969)\n         error: 0000000000000000.000E000000000000 (0.000213623)\n          addr: 17.253.66.37\n}\nsntp_exchange {\n        result: 0 (Success)\n        header: 24 (li:0 vn:4 mode:4)\n       stratum: 01 (1)\n          poll: 03 (8)\n     precision: FFFFFFEC (9.536743e-07)\n         delay: 0000.0000 (0.000000000)\n    dispersion: 0000.000E (0.000213623)\n           ref: 47505373 (\"GPSs\")\n         t_ref: EEB7663A.962974BB (4004996666.586570068)\n            t1: EEB76641.E611DBCA (4004996673.898709999)\n            t2: EEB76641.E84ADFE7 (4004996673.907392496)\n            t3: EEB76641.E84BB3C4 (4004996673.907405124)\n            t4: EEB76641.E96BEBE1 (4004996673.911802999)\n        offset: 0000000000000000.008C660000000000 (0.002142310)\n         delay: 0000000000000000.03593C3A00000000 (0.013080372)\n          mean: 00000000EEB76641.E84B49D580000000 (4004996673.907398701)\n         error: 0000000000000000.000E000000000000 (0.000213623)\n          addr: 17.253.66.37\n}\nsntp_exchange {\n        result: 0 (Success)\n        header: 24 (li:0 vn:4 mode:4)\n       stratum: 02 (2)\n          poll: 06 (64)\n     precision: FFFFFFEB (4.768372e-07)\n         delay: 0000.1C57 (0.110702515)\n    dispersion: 0000.01AE (0.006561279)\n           ref: 11FD722B (43.114.253.17)\n         t_ref: EEB76545.64928C85 (4004996421.392861158)\n            t1: EEB76641.EA556D19 (4004996673.915365999)\n            t2: EEB76641.F28A76C4 (4004996673.947425291)\n            t3: EEB76641.F28BF7AF (4004996673.947448234)\n            t4: EEB76641.F95757D5 (4004996673.973988999)\n        offset: 0000000000000000.00B4D4C280000000 (0.002759264)\n         delay: 0000000000000000.0F0069D100000000 (0.058600057)\n          mean: 00000000EEB76641.F28B373980000000 (4004996673.947436810)\n         error: 0000000000000000.0FD9800000000000 (0.061912537)\n          addr: 17.253.34.131\n}\nselected:\nsntp_exchange {\n        result: 0 (Success)\n        header: 24 (li:0 vn:4 mode:4)\n       stratum: 01 (1)\n          poll: 03 (8)\n     precision: FFFFFFEC (9.536743e-07)\n         delay: 0000.0000 (0.000000000)\n    dispersion: 0000.000E (0.000213623)\n           ref: 47505373 (\"GPSs\")\n         t_ref: EEB7663A.962974BB (4004996666.586570068)\n            t1: EEB76641.E26698BB (4004996673.884377999)\n            t2: EEB76641.E485CFC9 (4004996673.892666803)\n            t3: EEB76641.E486B95D (4004996673.892680726)\n            t4: EEB76641.E5611BA3 (4004996673.896012999)\n        offset: 0000000000000000.00A26A6400000000 (0.002478265)\n         delay: 0000000000000000.02F9995400000000 (0.011621078)\n          mean: 00000000EEB76641.E486449300000000 (4004996673.892673969)\n         error: 0000000000000000.000E000000000000 (0.000213623)\n          addr: 17.253.66.37\n}\n+0.002478 +/- 0.011835 time.apple.com 17.253.66.37",
+    "stderr": ""
+  }
+}

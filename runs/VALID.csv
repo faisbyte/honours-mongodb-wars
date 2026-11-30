@@ -1,1 +1,8 @@
 run_id,config,topology,journal_default,power,include
+20261130T025135Z__wars-w1__rs-secondary-majority__r1,wars-w1,star,true,AC,yes
+20261130T025343Z__wars-w1__rs-secondary-majority__r1,wars-w1,star,true,AC,yes
+20261130T025553Z__wars-w1__direct-27018-majority__r1,wars-w1,star,true,AC,yes
+20261130T025801Z__wars-wmaj__rs-primary-local__r1,wars-wmaj,star,true,AC,yes
+20261130T030010Z__wars-w1__direct-27019-majority__r1,wars-w1,star,true,AC,yes
+20261130T030222Z__wars-w1__direct-27020-majority__r1,wars-w1,star,true,AC,yes
+20261130T030433Z__wars-wmaj__rs-primary-local__r1,wars-wmaj,star,true,AC,yes
