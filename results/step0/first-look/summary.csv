@@ -1,0 +1,41 @@
+version,quantity,w,target,writes,censored,fresh_at_first_read,lo_p50,hi_p50,lo_p90,hi_p90,lo_p99,hi_p99,width_p50,regressions_per_write
+7.0.45,visibility_from_send,1,direct-27017,2308,0.0,0.979,0.0,0.698,0.0,0.849,0.095,1.007,0.698,0.0
+7.0.45,visibility_from_send,1,direct-27018,2308,0.0,0.299,0.454,1.148,0.559,1.25,0.562,1.357,0.716,0.0
+7.0.45,visibility_from_send,1,direct-27019,2309,0.0,0.222,0.453,1.157,0.563,1.28,0.592,1.535,0.725,0.0
+7.0.45,visibility_from_send,1,direct-27020,2311,0.0,0.237,0.454,1.144,0.55,1.24,0.553,1.624,0.711,0.0
+7.0.45,visibility_from_send,1,rs-primary-local,2308,0.0,0.999,0.0,0.704,0.0,0.829,0.0,0.974,0.704,0.0
+7.0.45,visibility_from_send,1,rs-secondary-causal-local,2312,0.0,0.229,0.446,1.157,0.451,1.245,0.557,1.356,0.726,0.0
+7.0.45,visibility_from_send,1,rs-secondary-causal-majority,2310,0.0,0.001,0.448,9.394,0.569,13.346,0.873,15.343,8.915,0.0
+7.0.45,visibility_from_send,1,rs-secondary-local,2308,0.0,0.208,0.444,1.165,0.556,1.268,0.566,1.397,0.739,0.0004
+7.0.45,visibility_from_send,1,rs-secondary-majority,2309,0.0,0.0,8.947,9.657,12.946,13.616,14.945,15.635,0.675,0.0
+7.0.45,visibility_from_send,2,rs-primary-local,2308,0.0,0.999,0.0,0.678,0.0,0.827,0.0,0.97,0.678,0.0
+7.0.45,visibility_from_send,3,rs-primary-local,2312,0.0,1.0,0.0,0.667,0.0,0.796,0.0,0.935,0.667,0.0
+7.0.45,visibility_from_send,majority,rs-primary-local,2309,0.0,0.999,0.0,0.675,0.0,0.797,0.0,0.964,0.675,0.0
+7.0.45,visibility_from_send,majority,rs-secondary-causal-local,2310,0.0,0.142,0.448,1.161,0.541,1.257,0.582,1.645,0.72,0.0
+7.0.45,visibility_from_send,majority,rs-secondary-causal-majority,2310,0.0,0.0,11.946,12.642,14.444,15.121,14.948,15.735,0.693,0.0
+7.0.45,visibility_from_send,majority,rs-secondary-local,2308,0.0,0.118,0.446,1.171,0.553,1.284,0.879,1.666,0.733,0.0
+7.0.45,visibility_from_send,majority,rs-secondary-majority,2310,0.0,0.0,12.375,13.06,14.445,15.12,14.947,15.652,0.692,0.0048
+8.3.7,visibility_from_send,1,direct-27017,2307,0.0,0.999,0.0,0.699,0.0,0.811,0.0,1.0,0.699,0.0
+8.3.7,visibility_from_send,1,direct-27018,2309,0.0,0.735,0.0,0.735,0.455,1.164,0.556,1.71,0.691,0.0
+8.3.7,visibility_from_send,1,direct-27019,2310,0.0,0.616,0.0,0.779,0.456,1.206,0.572,1.643,0.702,0.0
+8.3.7,visibility_from_send,1,direct-27020,2308,0.0,0.575,0.0,0.804,0.456,1.203,0.57,1.648,0.718,0.0
+8.3.7,visibility_from_send,1,rs-primary-local,2310,0.0,0.999,0.0,0.679,0.0,0.781,0.0,0.916,0.679,0.0
+8.3.7,visibility_from_send,1,rs-secondary-causal-local,2308,0.0,0.349,0.433,1.145,0.45,1.26,0.563,1.707,0.74,0.0
+8.3.7,visibility_from_send,1,rs-secondary-causal-majority,2309,0.0,0.0,0.449,9.039,0.566,12.86,0.602,14.397,8.589,0.0
+8.3.7,visibility_from_send,1,rs-secondary-local,2310,0.0,0.646,0.0,0.761,0.447,1.202,0.554,1.51,0.71,0.0009
+8.3.7,visibility_from_send,1,rs-secondary-majority,2309,0.0,0.0,8.452,9.21,12.444,13.099,13.939,14.604,0.665,0.0
+8.3.7,visibility_from_send,2,rs-primary-local,2308,0.0,1.0,0.0,0.692,0.0,0.808,0.0,1.018,0.692,0.0
+8.3.7,visibility_from_send,3,rs-primary-local,2308,0.0,0.998,0.0,0.684,0.0,0.805,0.0,0.959,0.684,0.0
+8.3.7,visibility_from_send,majority,rs-primary-local,2308,0.0,1.0,0.0,0.668,0.0,0.775,0.0,0.973,0.668,0.0
+8.3.7,visibility_from_send,majority,rs-secondary-causal-local,2308,0.0,0.637,0.0,0.767,0.449,1.202,0.573,1.632,0.703,0.0
+8.3.7,visibility_from_send,majority,rs-secondary-causal-majority,2308,0.0,0.0,8.449,9.173,12.449,13.132,13.45,14.714,0.677,0.0
+8.3.7,visibility_from_send,majority,rs-secondary-local,2307,0.0,0.489,0.358,1.083,0.447,1.242,0.571,1.674,0.726,0.0
+8.3.7,visibility_from_send,majority,rs-secondary-majority,2308,0.0,0.0,8.447,9.135,9.556,10.613,12.945,13.661,0.684,0.0
+7.0.45,ack,1,all cells,20801,,,,0.571,,0.709,,1.035,,
+7.0.45,ack,2,all cells,2310,,,,1.079,,1.197,,1.575,,
+7.0.45,ack,3,all cells,2314,,,,1.063,,1.158,,1.562,,
+7.0.45,ack,majority,all cells,11555,,,,12.681,,14.964,,15.593,,
+8.3.7,ack,1,all cells,20798,,,,0.58,,0.701,,0.992,,
+8.3.7,ack,2,all cells,2310,,,,1.067,,1.185,,1.648,,
+8.3.7,ack,3,all cells,2310,,,,1.067,,1.197,,1.626,,
+8.3.7,ack,majority,all cells,11549,,,,9.044,,12.634,,13.726,,

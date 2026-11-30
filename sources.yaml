@@ -1,0 +1,20 @@
+# Where the frozen reference datasets live. Paths are relative to this repo,
+# or absolute. Nothing in those repos is ever written to.
+#
+# Each source is one MongoDB version: the repo that holds it, and the plan
+# whose completed runs make up its re-collect. Only runs listed in the plan's
+# .progress.jsonl with status "ok" are loaded, and each must be include=yes in
+# that repo's runs/VALID.csv.
+
+sources:
+  "8.3.7":
+    repo: ../honours-mongodb
+    plan: runs/plans/20261019T030223Z__recollect.json
+  "7.0.45":
+    repo: ../honours-mongodb-2
+    plan: runs/plans/20261020T103929Z__recollect.json
+
+# New runs collected in this repo (packet-capture runs). Selected the same way
+# as in the old repos: from runs/VALID.csv.
+local:
+  repo: .
