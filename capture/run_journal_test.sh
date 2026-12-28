@@ -13,6 +13,13 @@
 #   PLAN=captured QUICK=1 capture/run_journal_test.sh   # 3 minute rehearsal
 #   PLAN=captured capture/run_journal_test.sh           # about 35 minutes
 #
+# PLAN=capture_effect tests whether packet capture changes the effect,
+# results/capture_effect/PLAN.md: 12 blocks of a captured and an uncaptured
+# pair. The sudo password is asked for first and kept alive until the end.
+#
+#   PLAN=capture_effect QUICK=1 capture/run_journal_test.sh   # 5 minute rehearsal
+#   PLAN=capture_effect capture/run_journal_test.sh           # about 2 hours
+#
 # CAPTURE=0 leaves out the two packet captures (no sudo needed), but then
 # nothing shows directly whether the primary rejoined the majority.
 # PYTHON=... picks the interpreter (default: .venv/bin/python if present).
@@ -37,7 +44,8 @@ PLAN=${PLAN:-journal}
 case "$PLAN" in
   journal)  RESULTS=results/journal_test;   DOC=PREDICTION.md; MODULE=wars.journal_test ;;
   captured) RESULTS=results/captured_pairs; DOC=PLAN.md;       MODULE=wars.captured_pairs ;;
-  *) echo "PLAN must be journal or captured" >&2; exit 2 ;;
+  capture_effect) RESULTS=results/capture_effect; DOC=PLAN.md; MODULE=wars.capture_effect ;;
+  *) echo "PLAN must be journal, captured or capture_effect" >&2; exit 2 ;;
 esac
 if [ -z "${PYTHON:-}" ]; then
   if [ -x .venv/bin/python ]; then PYTHON=.venv/bin/python; else PYTHON=python; fi
@@ -79,6 +87,7 @@ if command -v caffeinate > /dev/null; then caffeinate -i -w $$ & fi
 restore() {
   rc=$?
   trap - EXIT
+  [ -z "${KEEP:-}" ] || kill "$KEEP" 2> /dev/null || true
   ms $PRIMARY "db.adminCommand({setParameter: 1, journalCommitInterval: $ORIGINAL}).ok" > /dev/null || true
   now=$(get_jci $PRIMARY || true)
   if [ "$now" = "$ORIGINAL" ]; then
@@ -148,10 +157,7 @@ decode() {
   "$PYTHON" -c 'import sys, pathlib; from wars.step1 import decode; decode(pathlib.Path(sys.argv[1]))' "$1"
 }
 
-if [ "$PLAN" = captured ]; then
-  CAPS=captures; WANT=6; MOST=10
-  if [ "$QUICK" = 1 ]; then CAPS=$SCRATCH/captures; mkdir "$CAPS"; WANT=1; MOST=1; fi
-
+precheck() {
   echo "[journal] 20 s check: are reads being skipped just after writes?"
   PRE=$(mktemp -d)
   sed 's/duration_s: 120 /duration_s: 20 /' config/jci100-w1.yaml > "$PRE/jci100-w1.yaml"
@@ -160,6 +166,13 @@ if [ "$PLAN" = captured ]; then
   "$PYTHON" -m wars.captured_pairs quality "$(newest "$PRE" "jci100-w1__${TARGET}__r0")" \
     || die "this run would not count. Close other apps and try again"
   rm -rf "$PRE"
+}
+
+if [ "$PLAN" = captured ]; then
+  CAPS=captures; WANT=6; MOST=10
+  if [ "$QUICK" = 1 ]; then CAPS=$SCRATCH/captures; mkdir "$CAPS"; WANT=1; MOST=1; fi
+
+  precheck
 
   one() {   # attempt interval. Sets OK=0 if the run does not count
     echo "[journal] attempt $1, $2 ms, captured"
@@ -182,6 +195,75 @@ if [ "$PLAN" = captured ]; then
   if [ "$QUICK" = 1 ]; then
     "$PYTHON" -m $MODULE check "$SESSION"
     rm -rf "$SCRATCH"
+    echo "[journal] rehearsal worked. Its numbers are too few to mean anything."
+    exit 0
+  fi
+  "$PYTHON" -m harness.runs build
+  "$PYTHON" -m $MODULE check "$SESSION"
+  echo "[journal] done. Outcome: $SESSION/OUTCOME.md"
+  exit 0
+fi
+
+if [ "$PLAN" = capture_effect ]; then
+  CAPS=captures; BLOCKS=12; REPEATS=6
+  if [ "$QUICK" = 1 ]; then CAPS=$SCRATCH/captures; mkdir "$CAPS"; BLOCKS=1; REPEATS=0; fi
+  echo "kind,block,pair,interval_ms,run_dir,capture_dir" > "$SESSION/runs.csv"
+
+  # Two uncaptured pairs in a row take longer than sudo remembers a password.
+  SUDO=${CAPTURE_SUDO-sudo}
+  if [ -n "$SUDO" ]; then
+    $SUDO -v || die "the captures need sudo"
+    ( while sleep 60 && kill -0 $$ 2> /dev/null && $SUDO -n -v; do :; done ) 2> /dev/null &
+    KEEP=$!
+  fi
+  precheck
+
+  one() {   # kind block pair interval. Sets OK=0 if the run does not count
+    echo "[journal] block $2 of $BLOCKS, pair $3, $4 ms, $1"
+    set_jci "$4"
+    cap=
+    if [ "$1" = captured ]; then
+      CAPTURES_DIR=$CAPS capture/capture.sh "jci$4-w1__${TARGET}__r$3" -- "$PYTHON" \
+        -m harness.collect --config "$CONFIGS/jci$4-w1.yaml" --target $TARGET \
+        --round-index "$3" --calibrate --out "$OUT"
+      cap=$(newest "$CAPS" "jci$4-w1__${TARGET}__r$3")
+    else
+      sleep 5                    # as long as capture.sh takes before a run
+      "$PYTHON" -m harness.collect --config "$CONFIGS/jci$4-w1.yaml" --target $TARGET \
+        --round-index "$3" --calibrate --out "$OUT"
+      sleep 3                    # and after it
+    fi
+    run=$(newest "$OUT" "jci$4-w1__${TARGET}__r$3")
+    echo "$1,$2,$3,$4,$run,$cap" >> "$SESSION/runs.csv"
+    "$PYTHON" -m wars.captured_pairs quality "$run" || OK=0
+  }
+  pair=0; left=$REPEATS; stopped=0
+  for b in $(seq 1 $BLOCKS); do
+    case "$b" in
+      1|8|9)  kinds="captured uncaptured"; order="100 1" ;;
+      2|7|10) kinds="uncaptured captured"; order="1 100" ;;
+      3|6|11) kinds="uncaptured captured"; order="100 1" ;;
+      *)      kinds="captured uncaptured"; order="1 100" ;;
+    esac
+    for kind in $kinds; do
+      while :; do
+        pair=$((pair + 1)); OK=1
+        for v in $order; do one "$kind" "$b" $pair "$v"; done
+        [ $OK = 1 ] && break
+        if [ $left = 0 ]; then stopped=1; break 3; fi
+        left=$((left - 1))
+        echo "[journal] this pair does not count, repeating it ($left repeats left)"
+      done
+    done
+    echo "[journal] blocks done: $b of $BLOCKS"
+  done
+  [ $stopped = 0 ] || echo "[journal] no repeats left, stopping early"
+  ms $PRIMARY "db.adminCommand({setParameter: 1, journalCommitInterval: $ORIGINAL}).ok" > /dev/null
+  for c in $(awk -F, '$1 == "captured" {print $6}' "$SESSION/runs.csv"); do decode "$c"; done
+  if [ "$QUICK" = 1 ]; then
+    "$PYTHON" -m $MODULE check "$SESSION"
+    rm -rf "$SCRATCH"
+    [ $stopped = 0 ] || die "the rehearsal ran, but a run would not count"
     echo "[journal] rehearsal worked. Its numbers are too few to mean anything."
     exit 0
   fi
