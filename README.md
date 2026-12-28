@@ -163,6 +163,11 @@ writing `results/journal_test/<stamp>/OUTCOME.md`. For this test `harness/` has
 one more change: a config's `expect` block can require the primary's
 `journalCommitInterval`, and every run records it in its topology files.
 
+A follow-up with every run captured has its own plan,
+`results/captured_pairs/PLAN.md`, and runs with `PLAN=captured` in front of the
+same script. The two sessions gave opposite results: the stale rate rose in the
+first and fell in the second. `results/JOURNAL_INTERVAL.md` reports both.
+
 ## Layout
 
 ```
@@ -175,6 +180,7 @@ wars/step1.py        Step 1 figures and sum check
 wars/simulate.py     the predictor: commit chain and a simulated harness run
 wars/predict.py      predictor against the measurements, PREDICTOR.md
 wars/journal_test.py the journal test: prediction, and the check against it
+wars/captured_pairs.py  the follow-up with every run captured
 wars/plotting.py     ECDF helpers
 capture/             capture.sh, run_step1.sh, run_journal_test.sh
 tests/               test_pcap.py (synthetic capture), fake_capture.py,

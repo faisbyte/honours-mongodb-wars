@@ -20,3 +20,15 @@ run_id,config,topology,journal_default,power,include
 20261228T092004Z__jci1-w1__rs-secondary-majority__r5,jci1-w1,star,true,AC,yes
 20261228T092216Z__jci1-w1__rs-secondary-majority__r6,jci1-w1,star,true,AC,yes
 20261228T092427Z__jci100-w1__rs-secondary-majority__r6,jci100-w1,star,true,AC,yes
+20261228T134602Z__jci100-w1__rs-secondary-majority__r1,jci100-w1,star,true,AC,yes
+20261228T134822Z__jci1-w1__rs-secondary-majority__r1,jci1-w1,star,true,AC,yes
+20261228T135042Z__jci1-w1__rs-secondary-majority__r2,jci1-w1,star,true,AC,yes
+20261228T135303Z__jci100-w1__rs-secondary-majority__r2,jci100-w1,star,true,AC,yes
+20261228T135524Z__jci100-w1__rs-secondary-majority__r3,jci100-w1,star,true,AC,yes
+20261228T135744Z__jci1-w1__rs-secondary-majority__r3,jci1-w1,star,true,AC,yes
+20261228T140005Z__jci1-w1__rs-secondary-majority__r4,jci1-w1,star,true,AC,yes
+20261228T140225Z__jci100-w1__rs-secondary-majority__r4,jci100-w1,star,true,AC,yes
+20261228T140445Z__jci100-w1__rs-secondary-majority__r5,jci100-w1,star,true,AC,yes
+20261228T140707Z__jci1-w1__rs-secondary-majority__r5,jci1-w1,star,true,AC,yes
+20261228T140928Z__jci1-w1__rs-secondary-majority__r6,jci1-w1,star,true,AC,yes
+20261228T141149Z__jci100-w1__rs-secondary-majority__r6,jci100-w1,star,true,AC,yes
