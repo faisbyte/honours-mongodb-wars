@@ -91,6 +91,28 @@ def test_stale_rate_by_hand():
     assert (v["lo_send_ms"] <= 11).all() and (v["hi_send_ms"] >= 11).all()
 
 
+def test_stale_by_time_ignores_skipped_reads():
+    # Acked at 1 ms, visible at 11 ms, a write every 100 ms: 10% stale.
+    inp = inputs([[10, 10, 10]], turnaround=0.4, broadcast=0.1,
+                 client_offset=0.5)
+    cfg = Config()
+    run = as_run(cfg)
+    w, r, _ = simulate_run(inp, cfg, 200, np.random.default_rng(0), 0.25)
+    full = visibility.stale_by_time(run, w, r)
+    assert full["stale_time_lo"] <= 0.10 <= full["stale_time_hi"], full
+    assert abs(full["stale_time"] - 0.10) < 1e-3, full
+    assert full["slots_early"] == 1.0 and full["never_fresh"] == 0
+
+    # Lose every read from 2 to 8 ms after each write, as slow reads do. The
+    # counted rate falls by more than half; the rate by time does not move.
+    phase = (r["t_start_ns"] / 1e6) % 100
+    cut = r[~phase.between(2, 8)]
+    less = visibility.stale_by_time(run, w, cut)
+    assert visibility.stale_rate(run, w, cut)["stale_rate"] < 0.05
+    assert abs(less["stale_time"] - full["stale_time"]) < 1e-9
+    assert less["slots_early"] == 0.5
+
+
 def test_majority_write_is_never_stale():
     inp = inputs([[4, 8, 12]], broadcast=0.01, majority_ack_overhead=0.4)
     cfg = Config(w="majority")

@@ -6,7 +6,7 @@
 #   capture/capture.sh w1-rs-maj -- python -m harness.collect \
 #       --config config/wars-w1.yaml --target rs-secondary-majority
 #
-# Writes captures/<UTC stamp>__<label>/:
+# Writes captures/<UTC stamp>__<label>/ (CAPTURES_DIR=... to put it elsewhere):
 #   traffic.pcap        every TCP packet on ports 27017-27020, all nodes and
 #                       the harness, one kernel clock, microsecond stamps
 #   portmap.log         lsof snapshots every 5 s: which process owns which
@@ -29,7 +29,7 @@ fi
 LABEL=$1; shift 2
 SUDO=${CAPTURE_SUDO-sudo}
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-OUT="captures/${STAMP}__${LABEL}"
+OUT="${CAPTURES_DIR:-captures}/${STAMP}__${LABEL}"
 mkdir -p "$OUT"
 echo "[capture] $OUT"
 

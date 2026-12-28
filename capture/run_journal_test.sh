@@ -7,6 +7,12 @@
 #   QUICK=1 capture/run_journal_test.sh     # 2 minute rehearsal, nothing kept
 #   capture/run_journal_test.sh             # the test, about 35 minutes
 #
+# PLAN=captured runs the follow-up instead, results/captured_pairs/PLAN.md:
+# 6 pairs with every run captured, pairs with too many skipped reads repeated.
+#
+#   PLAN=captured QUICK=1 capture/run_journal_test.sh   # 3 minute rehearsal
+#   PLAN=captured capture/run_journal_test.sh           # about 35 minutes
+#
 # CAPTURE=0 leaves out the two packet captures (no sudo needed), but then
 # nothing shows directly whether the primary rejoined the majority.
 # PYTHON=... picks the interpreter (default: .venv/bin/python if present).
@@ -27,6 +33,12 @@ TARGET=rs-secondary-majority
 PAIRS=6
 QUICK=${QUICK:-0}
 CAPTURE=${CAPTURE:-1}
+PLAN=${PLAN:-journal}
+case "$PLAN" in
+  journal)  RESULTS=results/journal_test;   DOC=PREDICTION.md; MODULE=wars.journal_test ;;
+  captured) RESULTS=results/captured_pairs; DOC=PLAN.md;       MODULE=wars.captured_pairs ;;
+  *) echo "PLAN must be journal or captured" >&2; exit 2 ;;
+esac
 if [ -z "${PYTHON:-}" ]; then
   if [ -x .venv/bin/python ]; then PYTHON=.venv/bin/python; else PYTHON=python; fi
 fi
@@ -41,10 +53,10 @@ command -v mongosh > /dev/null || die "mongosh not found"
   || die "$PYTHON lacks packages: pip install -r requirements.txt"
 
 if [ "$QUICK" != 1 ]; then
-  for f in PREDICTION.md prediction.json; do
-    git ls-files --error-unmatch "results/journal_test/$f" > /dev/null 2>&1 \
-      && git diff --quiet HEAD -- "results/journal_test/$f" \
-      || die "results/journal_test/$f must be committed and unchanged first"
+  for f in "$DOC" prediction.json; do
+    git ls-files --error-unmatch "$RESULTS/$f" > /dev/null 2>&1 \
+      && git diff --quiet HEAD -- "$RESULTS/$f" \
+      || die "$RESULTS/$f must be committed and unchanged first"
   done
 fi
 
@@ -108,7 +120,7 @@ if [ "$QUICK" = 1 ]; then
   done
   CONFIGS=$SCRATCH
 else
-  SESSION=results/journal_test/$(date -u +%Y%m%dT%H%M%SZ); OUT=measurements; CONFIGS=config
+  SESSION=$RESULTS/$(date -u +%Y%m%dT%H%M%SZ); OUT=measurements; CONFIGS=config
   mkdir -p "$SESSION"
 fi
 echo "kind,pair,interval_ms,run_dir,capture_dir" > "$SESSION/runs.csv"
@@ -132,6 +144,53 @@ captured_run() {   # interval. Round 0, so it cannot be taken for a pair
     >> "$SESSION/runs.csv"
 }
 
+decode() {
+  "$PYTHON" -c 'import sys, pathlib; from wars.step1 import decode; decode(pathlib.Path(sys.argv[1]))' "$1"
+}
+
+if [ "$PLAN" = captured ]; then
+  CAPS=captures; WANT=6; MOST=10
+  if [ "$QUICK" = 1 ]; then CAPS=$SCRATCH/captures; mkdir "$CAPS"; WANT=1; MOST=1; fi
+
+  echo "[journal] 20 s check: are reads being skipped just after writes?"
+  PRE=$(mktemp -d)
+  sed 's/duration_s: 120 /duration_s: 20 /' config/jci100-w1.yaml > "$PRE/jci100-w1.yaml"
+  "$PYTHON" -m harness.collect --config "$PRE/jci100-w1.yaml" --target $TARGET \
+    --round-index 0 --calibrate --out "$PRE" > "$PRE/log" || { cat "$PRE/log"; die "check run failed"; }
+  "$PYTHON" -m wars.captured_pairs quality "$(newest "$PRE" "jci100-w1__${TARGET}__r0")" \
+    || die "this run would not count. Close other apps and try again"
+  rm -rf "$PRE"
+
+  one() {   # attempt interval. Sets OK=0 if the run does not count
+    echo "[journal] attempt $1, $2 ms, captured"
+    set_jci "$2"
+    CAPTURES_DIR=$CAPS capture/capture.sh "jci$2-w1__${TARGET}__r$1" -- "$PYTHON" \
+      -m harness.collect --config "$CONFIGS/jci$2-w1.yaml" --target $TARGET \
+      --round-index "$1" --calibrate --out "$OUT"
+    run=$(newest "$OUT" "jci$2-w1__${TARGET}__r$1")
+    echo "pair,$1,$2,$run,$(newest "$CAPS" "jci$2-w1__${TARGET}__r$1")" >> "$SESSION/runs.csv"
+    "$PYTHON" -m wars.captured_pairs quality "$run" || OK=0
+  }
+  good=0; k=0
+  while [ $good -lt $WANT ] && [ $k -lt $MOST ]; do
+    k=$((k + 1)); OK=1
+    if (( good % 2 == 0 )); then one $k 100; one $k 1; else one $k 1; one $k 100; fi
+    good=$((good + OK))
+    echo "[journal] good pairs so far: $good of $WANT"
+  done
+  for c in $(awk -F, '$1 == "pair" {print $5}' "$SESSION/runs.csv"); do decode "$c"; done
+  if [ "$QUICK" = 1 ]; then
+    "$PYTHON" -m $MODULE check "$SESSION"
+    rm -rf "$SCRATCH"
+    echo "[journal] rehearsal worked. Its numbers are too few to mean anything."
+    exit 0
+  fi
+  "$PYTHON" -m harness.runs build
+  "$PYTHON" -m $MODULE check "$SESSION"
+  echo "[journal] done. Outcome: $SESSION/OUTCOME.md"
+  exit 0
+fi
+
 if [ "$CAPTURE" = 1 ]; then captured_run 100; captured_run 1; fi
 for k in $(seq 1 $PAIRS); do
   if (( k % 2 )); then pair_run "$k" 100; pair_run "$k" 1
@@ -148,7 +207,7 @@ fi
 "$PYTHON" -m harness.runs build
 if [ "$CAPTURE" = 1 ]; then
   for c in $(awk -F, '$1 == "capture" {print $5}' "$SESSION/runs.csv"); do
-    "$PYTHON" -c 'import sys, pathlib; from wars.step1 import decode; decode(pathlib.Path(sys.argv[1]))' "$c"
+    decode "$c"
   done
 fi
 "$PYTHON" -m wars.journal_test check "$SESSION"

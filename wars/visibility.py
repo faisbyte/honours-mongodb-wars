@@ -125,6 +125,49 @@ def stale_rate(run: Run, w: pd.DataFrame | None = None,
             "stale_rate": float(stale.mean()) if len(r) else np.nan}
 
 
+EARLY_MS = 12.0     # the reads just after a write, where the stale ones are
+
+
+def stale_by_time(run: Run, w: pd.DataFrame | None = None,
+                  r: pd.DataFrame | None = None) -> dict:
+    """The stale rate by time, next to stale_rate's count of reads.
+
+    A slow read makes the harness skip the slots it covers. If that happens
+    just after writes, stale reads go missing and the counted rate is too low.
+    Here each write is stale from its ack until it is visible, whatever number
+    of reads fell in between, as a share of the write interval:
+
+        stale_time_lo, _hi   from the two bounds of per_write
+        stale_time           halfway between them
+        slots_early          share of the read slots in the first EARLY_MS
+                             after a write that hold a read; 1 = none skipped
+        never_fresh          writes left out: not seen before the next one
+
+    Warmup excluded. w and r as in per_write."""
+    w = load_writes(run) if w is None else w
+    r = load_reads(run) if r is None else r
+    wl = getattr(run, "manifest", {}).get("config", {}).get("workload", {})
+    every = float(wl.get("write_interval_ms", 100))
+    slot = float(wl.get("read_interval_us", 500)) / 1e3
+
+    v = per_write(run, w, r)
+    ok = v[~v["censored"]]
+    lo, hi = (float((ok[c] - ok["ack_ms"]).clip(lower=0).mean() / every)
+              for c in ("lo_send_ms", "hi_send_ms"))
+
+    sent = w[["t_start_ns", "warmup"]].rename(
+        columns={"t_start_ns": "w_start", "warmup": "w_warmup"})
+    m = pd.merge_asof(r[["t_start_ns"]], sent, left_on="t_start_ns",
+                      right_on="w_start", direction="backward").dropna()
+    m = m[~m["w_warmup"].astype(bool)]
+    early = (m["t_start_ns"] - m["w_start"] < EARLY_MS * MS).sum()
+    return {"stale_time_lo": lo, "stale_time_hi": hi,
+            "stale_time": (lo + hi) / 2,
+            "slots_early": float(early / (m["w_start"].nunique()
+                                          * EARLY_MS / slot)),
+            "never_fresh": int(v["censored"].sum())}
+
+
 def ack_table(run: Run) -> pd.DataFrame:
     w = load_writes(run)
     w = w[~w["warmup"].astype(bool)]

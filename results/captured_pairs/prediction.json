@@ -1,0 +1,24 @@
+{
+  "pairs": 6,
+  "min_slots_early": 0.95,
+  "match": 0.3,
+  "main_change_stale_time": 0.7688199209599907,
+  "december_interval": {
+    "mean": 0.7688199209599907,
+    "lo": 0.3535104654352731,
+    "hi": 1.1841293764847083,
+    "n": 6
+  },
+  "expected_ci_half_width": 0.4153094555247176,
+  "original_model_change_stale_time": -0.6980839632295766,
+  "original_model_levels": {
+    "100": 9.237262605328453,
+    "1": 8.539178642098877
+  },
+  "early_share_1ms": 0.4635036496350365,
+  "december_capture_changes_ms": {
+    "d2": 0.5066098016746814,
+    "d3": 0.04207711469614406,
+    "C": -0.4033243847271537
+  }
+}

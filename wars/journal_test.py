@@ -236,6 +236,7 @@ def check(args) -> None:
         f = flushes_per_s(r.run_dir)
         rows.append({"pair": r.pair, "interval_ms": r.interval_ms,
                      "stale_rate": visibility.stale_rate(run)["stale_rate"],
+                     **visibility.stale_by_time(run),
                      "late": (v.loc[~v["censored"], "hi_send_ms"]
                               > LATE_MS).mean(),
                      "ack_p50_ms": v["ack_ms"].median(), "flushes_per_s": f,
@@ -289,8 +290,11 @@ def check(args) -> None:
                   f"{r.interval_ms} ms:** {s:.1%} of {n} writes that can "
                   f"tell, expected about {pred['early_share'][key]:.1%}."
                   f"{word}")
-    show = runs.assign(stale_rate=[f"{x:.2%}" for x in runs["stale_rate"]],
-                       late=[f"{x:.0%}" for x in runs["late"]])
+    show = runs.assign(late=[f"{x:.0%}" for x in runs["late"]],
+                       slots_early=[f"{x:.1%}" for x in runs["slots_early"]],
+                       **{c: [f"{x:.2%}" for x in runs[c]] for c in
+                          ("stale_rate", "stale_time", "stale_time_lo",
+                           "stale_time_hi")})
     md += ["", *table(show, {"ack_p50_ms": ".2f", "flushes_per_s": ".0f"}), ""]
     if not runs["counts"].all():
         md.append("Runs with counts = False had a flush rate that does not "

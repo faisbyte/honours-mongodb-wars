@@ -279,14 +279,15 @@ def main() -> None:
                            "predicted": zero}
     pred.to_csv(out / "stale_rates.csv", index=False)
 
-    meas = [{"when": "October", "captured": False, **visibility.stale_rate(r)}
-            for r in octo]
+    meas = [{"when": "October", "captured": False, **visibility.stale_rate(r),
+             **visibility.stale_by_time(r)} for r in octo]
     cap_ids = {c["run"].run_id for c in caps.values()}
     for p in step1_runs():
         r = local_run(p)
         if r.w == "1":
             meas.append({"when": "November", "captured": r.run_id in cap_ids,
-                         **visibility.stale_rate(r)})
+                         **visibility.stale_rate(r),
+                         **visibility.stale_by_time(r)})
     meas = pd.DataFrame(meas)
     meas.to_csv(out / "measured_stale_rates.csv", index=False)
     o = meas[meas["when"] == "October"]
@@ -341,7 +342,8 @@ def main() -> None:
            [["ks", "measured_mean", "simulated_mean", "measured_p50",
              "simulated_p50", "measured_p90", "simulated_p90"]].mean()
            .reset_index())
-    m2 = meas[["when", "run_id", "captured", "reads", "stale_rate"]]
+    m2 = meas[["when", "run_id", "captured", "reads", "stale_rate", "stale_time",
+               "slots_early"]]
     v2 = visib[["variant", "bound", "ks", "measured_p50", "simulated_p50",
                 "measured_p90", "simulated_p90", "measured_late",
                 "simulated_late"]]
@@ -358,7 +360,8 @@ def main() -> None:
           "runs. `run_p2.5` and `run_p97.5` bound a single simulated run; the "
           "capture columns give the prediction built from one capture alone.\n",
           *table(ptab, {}), "",
-          *table(m2, {"stale_rate": ".2%", "reads": ","}), "",
+          *table(m2, {"stale_rate": ".2%", "stale_time": ".2%",
+                      "slots_early": ".1%", "reads": ","}), "",
           "## Commit times\n",
           "For w:1 each capture is simulated from the other three, then "
           "averaged. For w:majority the inputs are the w:1 captures.\n",
