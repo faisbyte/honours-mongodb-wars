@@ -1,0 +1,15 @@
+kind,pair,interval_ms,run_dir,capture_dir
+capture,0,100,measurements/20261228T085552Z__jci100-w1__rs-secondary-majority__r0,captures/20261228T085526Z__jci100-w1__rs-secondary-majority__r0
+capture,0,1,measurements/20261228T085810Z__jci1-w1__rs-secondary-majority__r0,captures/20261228T085805Z__jci1-w1__rs-secondary-majority__r0
+pair,1,100,measurements/20261228T090023Z__jci100-w1__rs-secondary-majority__r1,
+pair,1,1,measurements/20261228T090234Z__jci1-w1__rs-secondary-majority__r1,
+pair,2,1,measurements/20261228T090445Z__jci1-w1__rs-secondary-majority__r2,
+pair,2,100,measurements/20261228T090657Z__jci100-w1__rs-secondary-majority__r2,
+pair,3,100,measurements/20261228T090908Z__jci100-w1__rs-secondary-majority__r3,
+pair,3,1,measurements/20261228T091119Z__jci1-w1__rs-secondary-majority__r3,
+pair,4,1,measurements/20261228T091330Z__jci1-w1__rs-secondary-majority__r4,
+pair,4,100,measurements/20261228T091541Z__jci100-w1__rs-secondary-majority__r4,
+pair,5,100,measurements/20261228T091752Z__jci100-w1__rs-secondary-majority__r5,
+pair,5,1,measurements/20261228T092004Z__jci1-w1__rs-secondary-majority__r5,
+pair,6,1,measurements/20261228T092216Z__jci1-w1__rs-secondary-majority__r6,
+pair,6,100,measurements/20261228T092427Z__jci100-w1__rs-secondary-majority__r6,
