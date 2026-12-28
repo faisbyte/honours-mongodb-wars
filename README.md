@@ -145,6 +145,24 @@ per write, visibility times, stale rates). `Config` sets node count, journal
 default, write interval and the primary's role; only the measured setup has
 been checked so far.
 
+## Journal test: a prediction made before the run
+
+`results/journal_test/PREDICTION.md` says what should happen under w:1 when
+the primary's `journalCommitInterval` goes from 100 ms to 1 ms, and how the
+result will be judged. To run it:
+
+```bash
+scripts/start.sh unchained
+QUICK=1 capture/run_journal_test.sh     # 2 minute rehearsal, nothing kept
+capture/run_journal_test.sh             # about 35 minutes, asks for sudo early
+```
+
+The script changes the setting on the primary only, checks that the flush
+thread follows it, and puts it back when it ends or is interrupted. It ends by
+writing `results/journal_test/<stamp>/OUTCOME.md`. For this test `harness/` has
+one more change: a config's `expect` block can require the primary's
+`journalCommitInterval`, and every run records it in its topology files.
+
 ## Layout
 
 ```
@@ -156,8 +174,9 @@ wars/components.py   event tables -> per-write components
 wars/step1.py        Step 1 figures and sum check
 wars/simulate.py     the predictor: commit chain and a simulated harness run
 wars/predict.py      predictor against the measurements, PREDICTOR.md
+wars/journal_test.py the journal test: prediction, and the check against it
 wars/plotting.py     ECDF helpers
-capture/             capture.sh, run_step1.sh
+capture/             capture.sh, run_step1.sh, run_journal_test.sh
 tests/               test_pcap.py (synthetic capture), fake_capture.py,
                      test_simulate.py (hand-worked cases)
 harness/ scripts/    collector, from honours-mongodb-2 (see above)

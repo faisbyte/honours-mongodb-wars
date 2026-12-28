@@ -61,13 +61,18 @@ def local_run(path: Path) -> sources.Run:
                        json.loads((path / "manifest.json").read_text()))
 
 
+def step1_runs() -> list[Path]:
+    return sorted((REPO_ROOT / "measurements").glob("*__wars-*"))
+
+
 def load_captures() -> dict[str, dict]:
     """Each capture's components joined to the client log of the run it
     recorded: the first run of the same cell started after the capture.
-    Baseline (seq -1) and warmup writes are dropped."""
-    runs = sorted((REPO_ROOT / "measurements").iterdir())
+    Baseline (seq -1) and warmup writes are dropped. Only Step 1 cells
+    (wars-*): the journal test's captures must not become inputs."""
+    runs = step1_runs()
     out = {}
-    for cap in sorted((REPO_ROOT / "captures").iterdir()):
+    for cap in sorted((REPO_ROOT / "captures").glob("*__wars-*")):
         stamp, cell = cap.name.split("__", 1)
         path = next(p for p in runs if p.name.split("__", 1)[1] == cell
                     and p.name > stamp)
@@ -225,8 +230,7 @@ def main() -> None:
     octo = [r for r in sources.plan_runs("8.3.7")
             if r.w == "1" and r.target == TARGET]
     per_run = {r.run_id: visibility.per_write(r)
-               for r in octo + [local_run(p) for p in
-                                sorted((REPO_ROOT / "measurements").iterdir())
+               for r in octo + [local_run(p) for p in step1_runs()
                                 if TARGET in p.name]}
     per_run = {k: v[~v["censored"]] for k, v in per_run.items()}
     pw = pd.concat([per_run[r.run_id] for r in octo], ignore_index=True)
@@ -278,7 +282,7 @@ def main() -> None:
     meas = [{"when": "October", "captured": False, **visibility.stale_rate(r)}
             for r in octo]
     cap_ids = {c["run"].run_id for c in caps.values()}
-    for p in sorted((REPO_ROOT / "measurements").iterdir()):
+    for p in step1_runs():
         r = local_run(p)
         if r.w == "1":
             meas.append({"when": "November", "captured": r.run_id in cap_ids,

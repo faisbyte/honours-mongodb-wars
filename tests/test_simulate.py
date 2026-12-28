@@ -9,9 +9,11 @@ from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from wars import visibility  # noqa: E402
+from wars.journal_test import early_share  # noqa: E402
 from wars.simulate import (Config, Inputs, as_run, commit_times,  # noqa: E402
                            simulate_run)
 
@@ -37,6 +39,20 @@ def test_majority_rule():
     assert set(commit(inp, Config(n_nodes=3))) <= {8.0, 12.0}
     # Five nodes, primary absent: third of four secondaries.
     assert commit(inputs([[5, 5, 5]]), Config(n_nodes=5)).max() == 5
+
+
+def test_measured_primary_is_one_more_voter():
+    cfg = Config(primary="measured")
+    for p, want in [(0, 8), (10, 10), (np.inf, 12)]:
+        inp = inputs([[4, 8, 12]], P=np.array([p], float))
+        assert np.allclose(commit(inp, cfg), want)
+
+
+def test_early_share_counts_only_split_writes():
+    # Reports in one tick say nothing; of the other two, one commits early.
+    d = pd.DataFrame({"Rd_a": [4, 4, 4], "Rd_b": [8, 8, 8],
+                      "Rd_c": [8.1, 12, 12], "C": [8.2, 9, 12.1]})
+    assert early_share(d) == (0.5, 2)
 
 
 def test_constants_add_up():
