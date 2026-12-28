@@ -45,11 +45,13 @@ def load_reads(run: Run) -> pd.DataFrame:
     return r
 
 
-def per_write(run: Run) -> pd.DataFrame:
+def per_write(run: Run, w: pd.DataFrame | None = None,
+              r: pd.DataFrame | None = None) -> pd.DataFrame:
     """One row per non-warmup write: ack, and the visibility interval on this
-    run's read path, from send and from ack."""
-    w = load_writes(run)
-    r = load_reads(run)
+    run's read path, from send and from ack. Pass w and r to analyse tables
+    already in memory (the simulator's) with exactly the same code."""
+    w = load_writes(run) if w is None else w.copy()
+    r = load_reads(run) if r is None else r
 
     ws = w[["seq", "t_start_ns", "t_ack_ns", "warmup"]].rename(
         columns={"t_start_ns": "w_start", "t_ack_ns": "w_ack",
@@ -104,12 +106,13 @@ def per_write(run: Run) -> pd.DataFrame:
     return v
 
 
-def stale_rate(run: Run) -> dict:
+def stale_rate(run: Run, w: pd.DataFrame | None = None,
+               r: pd.DataFrame | None = None) -> dict:
     """Measured stale rate with the findings' definition: a read is stale if
     it returns a value older than the latest write ACKNOWLEDGED before the
-    read started. Warmup excluded."""
-    w = load_writes(run)
-    r = load_reads(run)
+    read started. Warmup excluded. w and r as in per_write."""
+    w = load_writes(run) if w is None else w
+    r = load_reads(run) if r is None else r
     r = r[~r["warmup"].astype(bool)]
     acked = w[["seq", "t_ack_ns"]].sort_values("t_ack_ns")
     r = pd.merge_asof(r.sort_values("t_start_ns"), acked,
