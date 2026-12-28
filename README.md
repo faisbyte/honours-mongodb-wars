@@ -128,6 +128,23 @@ uncaptured runs of the same cell on ack latency and stale rate (the copied
 they differ, the capture is perturbing what it measures and that has to be
 reported.
 
+## Predictor: does the model reproduce the measurements?
+
+```bash
+python -m wars.predict             # one to two minutes
+```
+
+Draws whole writes from the Step 1 report times, applies the majority rule,
+and polls the result on the harness's read grid. The simulated logs go through
+the same analysis code as real ones. Writes `results/predictor/<stamp>/`, with
+`PREDICTOR.md` comparing commit times, visibility curves and the stale rate
+with the measurements, for several assumptions about the primary's flush.
+
+`wars/simulate.py` lists what goes in and what is never fed in (commit times
+per write, visibility times, stale rates). `Config` sets node count, journal
+default, write interval and the primary's role; only the measured setup has
+been checked so far.
+
 ## Layout
 
 ```
@@ -137,9 +154,12 @@ wars/step0.py        Step 0 tables, figures, STEP0.md
 wars/pcap.py         pcap -> wire messages -> event tables
 wars/components.py   event tables -> per-write components
 wars/step1.py        Step 1 figures and sum check
+wars/simulate.py     the predictor: commit chain and a simulated harness run
+wars/predict.py      predictor against the measurements, PREDICTOR.md
 wars/plotting.py     ECDF helpers
 capture/             capture.sh, run_step1.sh
-tests/               test_pcap.py (synthetic capture), fake_capture.py
+tests/               test_pcap.py (synthetic capture), fake_capture.py,
+                     test_simulate.py (hand-worked cases)
 harness/ scripts/    collector, from honours-mongodb-2 (see above)
 ```
 

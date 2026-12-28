@@ -1,0 +1,8 @@
+when,captured,version,run_id,w,target,reads,stale,stale_rate
+October,False,8.3.7,20261019T031041Z__threaded-w1__rs-secondary-majority__r1,1,rs-secondary-majority,229631,20928,0.09113752063092527
+October,False,8.3.7,20261019T033950Z__threaded-w1__rs-secondary-majority__r2,1,rs-secondary-majority,228798,19363,0.08462923626954781
+November,True,8.3.7,20261130T025135Z__wars-w1__rs-secondary-majority__r1,1,rs-secondary-majority,226508,20183,0.08910502057322478
+November,False,8.3.7,20261130T025343Z__wars-w1__rs-secondary-majority__r1,1,rs-secondary-majority,224882,19605,0.08717905390382512
+November,True,8.3.7,20261130T025553Z__wars-w1__direct-27018-majority__r1,1,direct-27018-majority,226741,20263,0.08936628135185079
+November,True,8.3.7,20261130T030010Z__wars-w1__direct-27019-majority__r1,1,direct-27019-majority,227424,21057,0.09258917264668637
+November,True,8.3.7,20261130T030222Z__wars-w1__direct-27020-majority__r1,1,direct-27020-majority,228164,21070,0.09234585648919198
