@@ -1,0 +1,16 @@
+{
+  "commit": "0476f495190d21d8e29dc5e4862c99eb37f2e2c4",
+  "dirty": true,
+  "dirty_files": [
+    "?? .DS_Store",
+    "?? captures/20261228T134557Z__jci100-w1__rs-secondary-majority__r1/",
+    "?? results/.DS_Store",
+    "?? results/captured_pairs/20261228T134528Z/",
+    "?? results/step1/.DS_Store",
+    "?? results/step1/20261130T050737Z/fig1g_commit_vs_d2_d3.png",
+    "?? results/step1/20261130T050737Z/fig1h_timeline.png",
+    "?? results/step1/20261130T050737Z/fig1i_ack_by_wc.png",
+    "?? results/step1/20261130T050737Z/numbers.md"
+  ],
+  "branch": "claude/project-thread-hdca0x"
+}

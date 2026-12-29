@@ -44,6 +44,7 @@ class Config:
     #   "absent"     never in time (what the w:1 captures show)
     #   "secondary"  as if it flushed like one more secondary
     #   "instant"    at once
+    #   "measured"   Inputs.P, from the same write as the secondaries
     primary: str = "absent"
     write_interval_ms: float = 100.0
     read_interval_ms: float = 0.5
@@ -68,6 +69,8 @@ class Inputs:
     client_offset: float
     # Commit point out -> client sees a w:"majority" ack.
     majority_ack_overhead: float = 0.0
+    # Primary's own ready time per write, for Config(primary="measured").
+    P: np.ndarray | None = None
 
 
 def ready_times(inp: Inputs, cfg: Config, n: int,
@@ -98,6 +101,10 @@ def ready_times(inp: Inputs, cfg: Config, n: int,
         p = src[rng.integers(0, len(src), n), rng.integers(0, have, n)]
     elif cfg.primary == "instant":
         p = np.zeros(n)
+    elif cfg.primary == "measured":
+        if inp.P is None:
+            raise ValueError("primary='measured' needs Inputs.P")
+        p = inp.P[row]
     else:
         raise ValueError(f"unknown primary behaviour {cfg.primary!r}")
     return row, np.column_stack([sec, p])

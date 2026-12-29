@@ -1,0 +1,21 @@
+{
+  "commit": "2d2546804e4fed70c76ce8e76393b584afa1617b",
+  "dirty": true,
+  "dirty_files": [
+    "?? .DS_Store",
+    "?? captures/20261228T085526Z__jci100-w1__rs-secondary-majority__r0/",
+    "?? captures/20261228T085805Z__jci1-w1__rs-secondary-majority__r0/",
+    "?? measurements/20261228T085552Z__jci100-w1__rs-secondary-majority__r0/",
+    "?? measurements/20261228T085810Z__jci1-w1__rs-secondary-majority__r0/",
+    "?? measurements/20261228T090023Z__jci100-w1__rs-secondary-majority__r1/",
+    "?? measurements/20261228T090234Z__jci1-w1__rs-secondary-majority__r1/",
+    "?? results/.DS_Store",
+    "?? results/journal_test/20261228T085520Z/",
+    "?? results/step1/.DS_Store",
+    "?? results/step1/20261130T050737Z/fig1g_commit_vs_d2_d3.png",
+    "?? results/step1/20261130T050737Z/fig1h_timeline.png",
+    "?? results/step1/20261130T050737Z/fig1i_ack_by_wc.png",
+    "?? results/step1/20261130T050737Z/numbers.md"
+  ],
+  "branch": "claude/project-thread-hdca0x"
+}

@@ -1,7 +1,11 @@
 __pycache__/
 *.pyc
 .venv/
-# Derived artefacts are cheap to regenerate; raw .jsonl.gz IS committed.
+# Raw runs stay out of git from 29 December 2026 on. Runs committed before that
+# stay tracked. raw/FILES.csv lists what is left out, with checksums.
+measurements/*/
+captures/*/
+# Derived artefacts are cheap to regenerate.
 measurements/*/derived/
 void/*/derived/
 captures/*/traffic.pcap

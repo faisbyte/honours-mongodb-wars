@@ -1,0 +1,29 @@
+{
+  "pairs": 6,
+  "seed": 1,
+  "reps": 20,
+  "control": {
+    "stale_rate": 0.09117502664967078,
+    "late": 0.2551424501971047,
+    "C_mean": 9.71210082536928
+  },
+  "main": {
+    "stale_rate": 0.08390690672656166,
+    "late": 0.13377435955651418,
+    "C_mean": 8.990299000868728
+  },
+  "change": -0.00726811992310912,
+  "change_by_case": {
+    "100 ms (control)": 0.0,
+    "1 ms: MAIN PREDICTION": -0.00726811992310912,
+    "1 ms, if the extra flush did not disturb the secondaries": -0.012460187753047858,
+    "1 ms, if the primary always arrived in time, undisturbed": -0.019098690764824358,
+    "1 ms, if the primary disturbed them and never helped": 0.005538441661427029
+  },
+  "early_share": {
+    "control": 0.006830601092896175,
+    "main": 0.6468468468468469
+  },
+  "run_sd": 0.002307522856209794,
+  "expected_ci_half_width": 0.003424654931349433
+}

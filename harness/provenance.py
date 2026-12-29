@@ -124,6 +124,9 @@ def topology(client) -> dict:
     admin = client.admin
     status = _safe(admin.command, "replSetGetStatus")
     config = _safe(admin.command, "replSetGetConfig")
+    # Not persisted by the server: a restart puts it back to the default.
+    journal = _safe(admin.command,
+                    {"getParameter": 1, "journalCommitInterval": 1})
     members = [{"name": m.get("name"), "stateStr": m.get("stateStr"),
                 "syncSourceHost": m.get("syncSourceHost") or ""}
                for m in status.get("members", [])]
@@ -135,6 +138,7 @@ def topology(client) -> dict:
         "chainingAllowed": (conf.get("settings") or {}).get("chainingAllowed"),
         "writeConcernMajorityJournalDefault": conf.get(
             "writeConcernMajorityJournalDefault"),
+        "primaryJournalCommitIntervalMs": journal.get("journalCommitInterval"),
         "errors": {k: v["__error__"] for k, v in
                    (("replSetGetStatus", status), ("replSetGetConfig", config))
                    if "__error__" in v},

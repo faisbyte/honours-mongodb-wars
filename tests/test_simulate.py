@@ -9,9 +9,11 @@ from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from wars import visibility  # noqa: E402
+from wars.journal_test import early_share  # noqa: E402
 from wars.simulate import (Config, Inputs, as_run, commit_times,  # noqa: E402
                            simulate_run)
 
@@ -37,6 +39,20 @@ def test_majority_rule():
     assert set(commit(inp, Config(n_nodes=3))) <= {8.0, 12.0}
     # Five nodes, primary absent: third of four secondaries.
     assert commit(inputs([[5, 5, 5]]), Config(n_nodes=5)).max() == 5
+
+
+def test_measured_primary_is_one_more_voter():
+    cfg = Config(primary="measured")
+    for p, want in [(0, 8), (10, 10), (np.inf, 12)]:
+        inp = inputs([[4, 8, 12]], P=np.array([p], float))
+        assert np.allclose(commit(inp, cfg), want)
+
+
+def test_early_share_counts_only_split_writes():
+    # Reports in one tick say nothing; of the other two, one commits early.
+    d = pd.DataFrame({"Rd_a": [4, 4, 4], "Rd_b": [8, 8, 8],
+                      "Rd_c": [8.1, 12, 12], "C": [8.2, 9, 12.1]})
+    assert early_share(d) == (0.5, 2)
 
 
 def test_constants_add_up():
@@ -73,6 +89,28 @@ def test_stale_rate_by_hand():
     assert abs(s["stale_rate"] - 0.10) < 5e-4, s
     v = visibility.per_write(as_run(cfg), w, r)
     assert (v["lo_send_ms"] <= 11).all() and (v["hi_send_ms"] >= 11).all()
+
+
+def test_stale_by_time_ignores_skipped_reads():
+    # Acked at 1 ms, visible at 11 ms, a write every 100 ms: 10% stale.
+    inp = inputs([[10, 10, 10]], turnaround=0.4, broadcast=0.1,
+                 client_offset=0.5)
+    cfg = Config()
+    run = as_run(cfg)
+    w, r, _ = simulate_run(inp, cfg, 200, np.random.default_rng(0), 0.25)
+    full = visibility.stale_by_time(run, w, r)
+    assert full["stale_time_lo"] <= 0.10 <= full["stale_time_hi"], full
+    assert abs(full["stale_time"] - 0.10) < 1e-3, full
+    assert full["slots_early"] == 1.0 and full["never_fresh"] == 0
+
+    # Lose every read from 2 to 8 ms after each write, as slow reads do. The
+    # counted rate falls by more than half; the rate by time does not move.
+    phase = (r["t_start_ns"] / 1e6) % 100
+    cut = r[~phase.between(2, 8)]
+    less = visibility.stale_by_time(run, w, cut)
+    assert visibility.stale_rate(run, w, cut)["stale_rate"] < 0.05
+    assert abs(less["stale_time"] - full["stale_time"]) < 1e-9
+    assert less["slots_early"] == 0.5
 
 
 def test_majority_write_is_never_stale():

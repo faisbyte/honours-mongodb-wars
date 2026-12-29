@@ -108,6 +108,7 @@ def check_expect_schema(cfg: dict) -> dict:
                                      # "27018<27020 27019<27020 27020<27017"
           journal_default: true      # writeConcernMajorityJournalDefault
           chaining_allowed: false    # optional; checked only if present
+          primary_journal_commit_interval_ms: 1   # optional, same
 
     Required, because a run's condition is not only its write and read
     concerns: topology and journal default change the result and are set
@@ -126,6 +127,10 @@ def check_expect_schema(cfg: dict) -> dict:
         if ("chaining_allowed" in exp
                 and not isinstance(exp["chaining_allowed"], bool)):
             problems.append("expect.chaining_allowed must be true or false")
+        if ("primary_journal_commit_interval_ms" in exp and type(
+                exp["primary_journal_commit_interval_ms"]) is not int):
+            problems.append("expect.primary_journal_commit_interval_ms must "
+                            "be a whole number")
     if problems:
         raise SystemExit(f"[config] {'; '.join(problems)}. See "
                          f"check_expect_schema in harness/collect.py.")
@@ -146,6 +151,11 @@ def check_expect(exp: dict, topo: dict) -> None:
             and topo["chainingAllowed"] is not exp["chaining_allowed"]):
         problems.append(f"chainingAllowed is {topo['chainingAllowed']!r}, "
                         f"config expects {exp['chaining_allowed']!r}")
+    jci = exp.get("primary_journal_commit_interval_ms")
+    if jci is not None and topo["primaryJournalCommitIntervalMs"] != jci:
+        problems.append(f"the primary's journalCommitInterval is "
+                        f"{topo['primaryJournalCommitIntervalMs']!r}, config "
+                        f"expects {jci!r}")
     if topo.get("errors"):
         problems.append(f"could not read replica set state: {topo['errors']}")
     if problems:

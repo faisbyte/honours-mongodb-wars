@@ -1,0 +1,16 @@
+[run] measurements/20261228T135303Z__jci100-w1__rs-secondary-majority__r2
+[run] calibration written
+[run] mode=isolated, 1 reader thread(s) + 1 writer, 120.0s
+[run] 20 writes, 3987 reads
+[run] 120 writes, 23897 reads
+[run] 221 writes, 43826 reads
+[run] 321 writes, 63733 reads
+[run] 421 writes, 83636 reads
+[run] 522 writes, 103568 reads
+[run] 622 writes, 123516 reads
+[run] 723 writes, 143291 reads
+[run] 823 writes, 163316 reads
+[run] 924 writes, 183071 reads
+[run] 1024 writes, 203098 reads
+[run] 1124 writes, 222906 reads
+[run] done: 1205 writes, 238669 reads -> measurements/20261228T135303Z__jci100-w1__rs-secondary-majority__r2

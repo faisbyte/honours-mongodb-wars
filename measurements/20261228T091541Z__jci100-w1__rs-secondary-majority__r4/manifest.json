@@ -1,0 +1,249 @@
+{
+  "run_id": "20261228T091541Z__jci100-w1__rs-secondary-majority__r4",
+  "harness_version": 3,
+  "read_path": "Collection.find_one for every target and calibration",
+  "mode": "isolated",
+  "target": "rs-secondary-majority",
+  "round_index": 4,
+  "writer_fatal": [],
+  "reader_fatal": [],
+  "wire": [
+    {
+      "client": "writer",
+      "commands": {
+        "replSetGetStatus": 4,
+        "replSetGetConfig": 4,
+        "getParameter": 2,
+        "hello": 2,
+        "serverStatus": 2,
+        "update": 1206
+      },
+      "read_concerns": {
+        "update level=None afterClusterTime=yes": 1204
+      }
+    },
+    {
+      "client": "target:rs-secondary-majority",
+      "commands": {
+        "find": 232798
+      },
+      "read_concerns": {
+        "find level=majority afterClusterTime=no": 232798
+      }
+    },
+    {
+      "client": "node:127.0.0.1:27017",
+      "commands": {
+        "buildInfo": 1,
+        "hostInfo": 1,
+        "getCmdLineOpts": 1,
+        "getParameter": 1,
+        "getDefaultRWConcern": 1,
+        "replSetGetConfig": 1,
+        "endSessions": 1
+      },
+      "read_concerns": {}
+    },
+    {
+      "client": "node:127.0.0.1:27018",
+      "commands": {
+        "buildInfo": 1,
+        "hostInfo": 1,
+        "getCmdLineOpts": 1,
+        "getParameter": 1,
+        "getDefaultRWConcern": 1,
+        "replSetGetConfig": 1,
+        "endSessions": 1
+      },
+      "read_concerns": {}
+    },
+    {
+      "client": "node:127.0.0.1:27019",
+      "commands": {
+        "buildInfo": 1,
+        "hostInfo": 1,
+        "getCmdLineOpts": 1,
+        "getParameter": 1,
+        "getDefaultRWConcern": 1,
+        "replSetGetConfig": 1,
+        "endSessions": 1
+      },
+      "read_concerns": {}
+    },
+    {
+      "client": "node:127.0.0.1:27020",
+      "commands": {
+        "buildInfo": 1,
+        "hostInfo": 1,
+        "getCmdLineOpts": 1,
+        "getParameter": 1,
+        "getDefaultRWConcern": 1,
+        "replSetGetConfig": 1,
+        "endSessions": 1
+      },
+      "read_concerns": {}
+    }
+  ],
+  "started_utc": "20261228T091541Z",
+  "finished_utc": "2026-12-28T09:17:43.634543+00:00",
+  "clock_anchor": {
+    "wall_ns": 1798449341816110000,
+    "perf_ns": 44535789659666
+  },
+  "expect": {
+    "topology": "star",
+    "journal_default": true,
+    "primary_journal_commit_interval_ms": 100
+  },
+  "topology": {
+    "before": "star",
+    "after": "star"
+  },
+  "chaining_allowed": false,
+  "journal_default": true,
+  "power": {
+    "before": "AC",
+    "after": "AC"
+  },
+  "clock_note": "All t_*_ns are time.perf_counter_ns() from one process. Threads share that clock, so writer and reader times are directly comparable with no skew. wall = anchor.wall_ns + (t - anchor.perf_ns).",
+  "threading_note": "Writer and each reader run on their own thread with their own session. Causal readers copy the writer's operationTime and clusterTime out under a lock and advance their own session on their own thread, so no session is touched by two threads.",
+  "totals": {
+    "writes": 1205,
+    "reads": {
+      "rs-secondary-majority": 232298
+    }
+  },
+  "config": {
+    "experiment": {
+      "name": "jci100-w1",
+      "description": "Journal test (results/journal_test/PREDICTION.md). Identical to wars-w1 except that the primary's journalCommitInterval must be 100 ms, which capture/run_journal_test.sh sets. Secondaries stay at 100 ms.\n"
+    },
+    "replica_set": {
+      "name": "rs0",
+      "seed_hosts": [
+        "127.0.0.1:27017",
+        "127.0.0.1:27018",
+        "127.0.0.1:27019",
+        "127.0.0.1:27020"
+      ]
+    },
+    "expect": {
+      "topology": "star",
+      "journal_default": true,
+      "primary_journal_commit_interval_ms": 100
+    },
+    "workload": {
+      "database": "freshness",
+      "collection": "probe",
+      "doc_key": "probe-1",
+      "payload_bytes": 14,
+      "mode": "isolated",
+      "duration_s": 120,
+      "warmup_s": 5,
+      "write_interval_ms": 100,
+      "read_interval_us": 500,
+      "write_concern": {
+        "w": 1,
+        "j": null,
+        "wtimeout_ms": 5000
+      }
+    },
+    "targets": [
+      {
+        "id": "direct-27017",
+        "kind": "direct",
+        "host": "127.0.0.1:27017",
+        "read_preference": "secondaryPreferred",
+        "read_concern": "local"
+      },
+      {
+        "id": "direct-27018",
+        "kind": "direct",
+        "host": "127.0.0.1:27018",
+        "read_preference": "secondaryPreferred",
+        "read_concern": "local"
+      },
+      {
+        "id": "direct-27019",
+        "kind": "direct",
+        "host": "127.0.0.1:27019",
+        "read_preference": "secondaryPreferred",
+        "read_concern": "local"
+      },
+      {
+        "id": "direct-27020",
+        "kind": "direct",
+        "host": "127.0.0.1:27020",
+        "read_preference": "secondaryPreferred",
+        "read_concern": "local"
+      },
+      {
+        "id": "rs-primary-local",
+        "kind": "replicaset",
+        "read_preference": "primary",
+        "read_concern": "local"
+      },
+      {
+        "id": "rs-secondary-local",
+        "kind": "replicaset",
+        "read_preference": "secondary",
+        "read_concern": "local"
+      },
+      {
+        "id": "rs-secondary-majority",
+        "kind": "replicaset",
+        "read_preference": "secondary",
+        "read_concern": "majority"
+      },
+      {
+        "id": "rs-secondary-causal-majority",
+        "kind": "replicaset",
+        "read_preference": "secondary",
+        "read_concern": "majority",
+        "causal_consistency": true
+      },
+      {
+        "id": "rs-secondary-causal-local",
+        "kind": "replicaset",
+        "read_preference": "secondary",
+        "read_concern": "local",
+        "causal_consistency": true
+      },
+      {
+        "id": "rs-primary-linearizable",
+        "kind": "replicaset",
+        "read_preference": "primary",
+        "read_concern": "linearizable",
+        "max_time_ms": 5000
+      },
+      {
+        "id": "direct-27018-majority",
+        "kind": "direct",
+        "host": "127.0.0.1:27018",
+        "read_preference": "secondaryPreferred",
+        "read_concern": "majority"
+      },
+      {
+        "id": "direct-27019-majority",
+        "kind": "direct",
+        "host": "127.0.0.1:27019",
+        "read_preference": "secondaryPreferred",
+        "read_concern": "majority"
+      },
+      {
+        "id": "direct-27020-majority",
+        "kind": "direct",
+        "host": "127.0.0.1:27020",
+        "read_preference": "secondaryPreferred",
+        "read_concern": "majority"
+      }
+    ],
+    "capture": {
+      "compress_output": true
+    },
+    "analysis": {
+      "bucket_us": 500,
+      "min_samples_per_bucket": 30
+    }
+  }
+}

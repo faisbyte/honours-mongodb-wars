@@ -1,0 +1,32 @@
+{
+  "commit": "0476f495190d21d8e29dc5e4862c99eb37f2e2c4",
+  "dirty": true,
+  "dirty_files": [
+    "?? .DS_Store",
+    "?? captures/20261228T134557Z__jci100-w1__rs-secondary-majority__r1/",
+    "?? captures/20261228T134818Z__jci1-w1__rs-secondary-majority__r1/",
+    "?? captures/20261228T135038Z__jci1-w1__rs-secondary-majority__r2/",
+    "?? captures/20261228T135259Z__jci100-w1__rs-secondary-majority__r2/",
+    "?? captures/20261228T135519Z__jci100-w1__rs-secondary-majority__r3/",
+    "?? captures/20261228T135740Z__jci1-w1__rs-secondary-majority__r3/",
+    "?? captures/20261228T140000Z__jci1-w1__rs-secondary-majority__r4/",
+    "?? captures/20261228T140220Z__jci100-w1__rs-secondary-majority__r4/",
+    "?? captures/20261228T140441Z__jci100-w1__rs-secondary-majority__r5/",
+    "?? measurements/20261228T134602Z__jci100-w1__rs-secondary-majority__r1/",
+    "?? measurements/20261228T134822Z__jci1-w1__rs-secondary-majority__r1/",
+    "?? measurements/20261228T135042Z__jci1-w1__rs-secondary-majority__r2/",
+    "?? measurements/20261228T135303Z__jci100-w1__rs-secondary-majority__r2/",
+    "?? measurements/20261228T135524Z__jci100-w1__rs-secondary-majority__r3/",
+    "?? measurements/20261228T135744Z__jci1-w1__rs-secondary-majority__r3/",
+    "?? measurements/20261228T140005Z__jci1-w1__rs-secondary-majority__r4/",
+    "?? measurements/20261228T140225Z__jci100-w1__rs-secondary-majority__r4/",
+    "?? results/.DS_Store",
+    "?? results/captured_pairs/20261228T134528Z/",
+    "?? results/step1/.DS_Store",
+    "?? results/step1/20261130T050737Z/fig1g_commit_vs_d2_d3.png",
+    "?? results/step1/20261130T050737Z/fig1h_timeline.png",
+    "?? results/step1/20261130T050737Z/fig1i_ack_by_wc.png",
+    "?? results/step1/20261130T050737Z/numbers.md"
+  ],
+  "branch": "claude/project-thread-hdca0x"
+}
