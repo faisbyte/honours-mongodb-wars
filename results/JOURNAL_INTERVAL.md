@@ -1,101 +1,122 @@
-# journalCommitInterval at 1 ms: two sessions, opposite results
+# journalCommitInterval at 1 ms: three sessions
 
 What happens to stale majority reads on a secondary, under w:1, when the
-primary's `journalCommitInterval` goes from 100 ms to 1 ms? Two sessions on
-28 December 2026 asked this on the same Mac and the same four nodes. In the
-first the stale rate rose. In the second it fell. Both are reported here, and
-they are not pooled.
+primary's `journalCommitInterval` goes from 100 ms to 1 ms? Three sessions on
+28 and 29 December 2026 asked this, on the same Mac and the same four nodes.
+The stale rate rose in the first and fell in the other two. **The first
+session's rise is unexplained.** All three are reported, and they are not
+pooled.
 
 ## Results
 
-Each session has 6 pairs of 120 s runs. Changes are 1 ms minus 100 ms, in
-percentage points, with 95% t intervals over the pairs.
+Every run is 120 s and every pair is one 100 ms and one 1 ms run. Changes are
+1 ms minus 100 ms, in percentage points, with 95% t intervals.
 
-| | First session | Captured pairs |
-|---|---|---|
-| Session folder | `journal_test/20261228T085520Z` | `captured_pairs/20261228T134528Z` |
-| Predicted change | -0.73, counted (the model) | +0.77, by time (repeat of the first session) |
-| **Stale rate by time** | 7.27% to 8.04% | 9.16% to 8.65% |
-| **Change by time** | **+0.77 (+0.35 to +1.18): rose** | **-0.51 (-0.76 to -0.26): fell** |
-| Change in the counted rate | +0.55 (+0.21 to +0.89) | -0.52 (-0.80 to -0.25) |
-| Pairs that moved the same way | 6 of 6 up | 6 of 6 down |
-| Commits ahead of the slowest secondary at 1 ms | 46.4% (one capture) | 40.3% (six captures) |
-| Early read slots filled | 81.8 to 93.2% | 97.5 to 98.8% |
+| | Pairs | 100 ms | 1 ms | Change in the stale rate by time | Pairs that agree |
+|---|---|---|---|---|---|
+| 1. First session, no capture | 6 | 7.27% | 8.04% | **+0.77 (+0.35 to +1.18): rose** | 6 of 6 |
+| 2. Captured pairs | 6 | 9.16% | 8.65% | **-0.51 (-0.76 to -0.26): fell** | 6 of 6 |
+| 3. Capture effect, without capture | 12 | 9.29% | 8.63% | **-0.66 (-0.73 to -0.60): fell** | 12 of 12 |
+| 3. Capture effect, with capture | 12 | 9.34% | 8.77% | **-0.58 (-0.70 to -0.46): fell** | 12 of 12 |
 
 "By time" is the share of each write interval in which a read would have been
-stale. "Counted" is the project's original measure, stale reads / recorded
-reads. "Early read slots" are those in the first 12 ms after a write; a slow
-read makes the harness skip the slots it covers.
+stale. The project's original measure, stale reads / recorded reads, moved the
+same way in the first two sessions: +0.55 (+0.21 to +0.89) and -0.52 (-0.80 to
+-0.25).
 
-**Both predictions, made before the runs, failed.** The first session's was the
-model's, a fall. The second's was a repeat of the first session's rise. The
-model's own figure for the second session, a change of -0.70 by time, was
-written down in the same plan as the alternative, and lies inside the interval
-measured there.
-
-## What both sessions agree on
-
-The primary rejoined the majority at 1 ms. At 100 ms almost no commit came
-before the slowest secondary's durable report (0.5% in the first session's
-capture); at 1 ms 40 to 46% did, among the writes that can tell.
-
-## What the captured pairs add
-
-- The commit point came 0.52 ms earlier at 1 ms (0.26 to 0.79). With a write
-  every 100 ms that is worth about 0.52 points, which matches the fall the
-  harness saw (0.51). In that session the fall is explained by earlier commits.
-- The model's levels were also close: 9.2% to 8.5% predicted, 9.16% to 8.65%
-  measured.
-
-## Disk contention: not shown
-
-One explanation for the first session's rise is that at 1 ms the primary
-flushes at the same moment as the secondaries, on the disk all four nodes
-share, and delays them by more than its own vote gains.
-
-**This is not shown. It is not ruled out either.**
-
-- In the captured pairs the secondaries' durable reports were later on average
-  at 1 ms: the second by 0.36 ms (-0.07 to +0.79) and the third by 0.26 ms
-  (-0.10 to +0.63; 97.5% intervals). Both intervals include zero, and both
-  also allow a real delay.
-- Any such delay was smaller than the primary's gain in that session, as the
-  stale rate fell.
-- The first session's six pairs were not captured, so whether the secondaries
-  were delayed there cannot be checked.
-
-A direct test needs the primary's journal on a separate disk.
-
-## Why the sessions disagree: not known
-
-They differed in more than one way, so neither result can be put down to a
-single cause:
-
-| | First session | Captured pairs |
+| | Predicted before the runs | Outcome |
 |---|---|---|
-| Packet capture during the six pairs | no | yes |
+| 1. First session | a fall of 0.73, counted (the model) | failed: it rose |
+| 2. Captured pairs | a rise of 0.77, by time (repeat of session 1) | failed: it fell |
+| 3. Capture effect | capture changes the effect by less than 0.5; a fall of about 0.5 either way | held; without capture the fall was a little larger |
+
+The model's own figure by time, -0.70, was written down before session 2 as the
+alternative to that plan's prediction. It lies inside the interval of session 2
+and of the uncaptured pairs of session 3, and at the very edge of the interval
+of the captured pairs of session 3.
+
+## What all three sessions agree on
+
+The primary rejoined the majority at 1 ms. Among the writes that can tell, the
+share committed before the slowest secondary's durable report went from under
+1% at 100 ms to 46% in session 1 (one capture), 40% in session 2 and 40% in
+session 3.
+
+## Packet capture does not explain the disagreement
+
+Session 1's pairs were not captured and session 2's all were, so capture could
+have been the reason. Session 3 mixed both kinds in balanced order. The change
+with capture minus the change without was +0.09 points (-0.07 to +0.25). For
+capture to explain why sessions 1 and 2 disagree it would have to be about
+-1.3. A small effect of capture, up to about 0.25 points, is not excluded.
+
+## The first session's rise is unexplained
+
+It was not seen again in 30 later pairs. Session 1 differed from the others in
+several ways at once, and none of them has been shown to cause a rise:
+
+| | Session 1 | Sessions 2 and 3 |
+|---|---|---|
 | Harness started from | Terminal | VS Code, where the nodes were started |
 | Chrome | open, playing video for part of it | closed |
-| Slow reads just after writes | many | few |
+| Early read slots filled | 81.8 to 93.2% | 95.9 to 98.8% |
 
-- **Where it was started** affects the reads. In six alternating 10 s runs at
-  100 ms, 39 to 44% of writes were followed by a slow read when started from
-  Terminal, and 0 to 8% from VS Code. That this can turn a fall into a rise has
-  not been shown.
-- **Packet capture** has not been separated from the rest. The first session
-  also had one captured pair, and it showed almost no change by time (6.69% to
-  6.66%) while the uncaptured pairs rose. That is one pair, but it is a reason
-  to test capture directly.
+"Early read slots" are those in the first 12 ms after a write; a slow read
+makes the harness skip the slots it covers. In six alternating 10 s runs at
+100 ms, 39 to 44% of writes were followed by a slow read when the harness was
+started from Terminal, and 0 to 8% from VS Code. That shows the starting place
+affects the reads. It does not show that it turns a fall into a rise.
+Sessions 2 and 3 only accepted runs with at least 95% of those slots filled, a
+rule set after session 1, which none of its runs would have met.
+
+## The secondaries were slightly later at 1 ms
+
+Mean change in the secondaries' durable reports at 1 ms, captured runs, with
+97.5% intervals:
+
+| | Second secondary, d2 | Slowest secondary, d3 |
+|---|---|---|
+| Session 2, in its plan | +0.36 ms (-0.07 to +0.79) | +0.26 ms (-0.10 to +0.63) |
+| Session 3, **outside its plan** | +0.33 ms (+0.18 to +0.48) | +0.18 ms (+0.03 to +0.33) |
+
+**For session 3 this was a check outside the plan**, made after its outcome was
+known. It is a description, not a test that was set up in advance.
+
+**A delay was expected.** The first session's `PREDICTION.md` had already
+assumed one of about 0.5 ms for the second report and 0.6 ms for the third,
+taken from a November capture under w:"majority". The delay seen here is
+smaller. It did not cancel the gain from the primary's vote: in session 3's
+captured runs the commit still came 0.62 ms earlier (0.47 to 0.76; 95%
+interval).
+
+**Disk contention as the cause is not shown.** All four nodes share one disk,
+and at 1 ms the primary flushes at about the same moment as the secondaries, so
+contention would fit. So would anything else the extra flushing uses, such as
+CPU time. No session separated these. A direct test needs the primary's journal
+on a separate disk.
 
 ## What can be claimed
 
-- At 1 ms the primary's vote counts towards the majority again. Both sessions
-  show it.
-- In a session with few skipped reads, with every run captured, the stale rate
-  fell by about half a point, as the model said it would.
-- Whether it also falls without packet capture is open: the only uncaptured
-  pairs so far rose, in a session with many skipped reads.
-- All of this is one Mac, one day, one shared disk.
+- At 1 ms the primary's vote counts towards the majority again.
+- In two sessions with few skipped reads the stale rate fell by 0.5 to 0.7
+  points, close to the model, and it fell with and without packet capture.
+- One earlier session showed a rise of 0.77 points that is unexplained.
+- The secondaries' reports came slightly later at 1 ms. Why is not known.
+- All of this is one Mac, one shared disk and two days.
 
-The verdicts by each plan's own rules are in the session folders'
-`OUTCOME.md` and are not changed by this page.
+## Where the numbers are
+
+| Session | Folder | Plan |
+|---|---|---|
+| 1 | `journal_test/20261228T085520Z` | `journal_test/PREDICTION.md` |
+| 2 | `captured_pairs/20261228T134528Z` | `captured_pairs/PLAN.md` |
+| 3 | `capture_effect/20261229T084822Z` | `capture_effect/PLAN.md` |
+
+Each folder's `OUTCOME.md` holds the verdict by its own plan's rules, and this
+page changes none of them. Session 2's plan was committed after one short
+rehearsal pair had been seen; its prediction was not changed for it.
+
+Session 3's raw files are not in git. `raw/FILES.csv` lists them with sizes and
+SHA-256 checksums. `python -m wars.session_summary recompute
+results/capture_effect/20261229T084822Z` rebuilds its main numbers from the
+values of each run, which are in git.

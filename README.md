@@ -165,8 +165,24 @@ one more change: a config's `expect` block can require the primary's
 
 A follow-up with every run captured has its own plan,
 `results/captured_pairs/PLAN.md`, and runs with `PLAN=captured` in front of the
-same script. The two sessions gave opposite results: the stale rate rose in the
-first and fell in the second. `results/JOURNAL_INTERVAL.md` reports both.
+same script. A third session, `results/capture_effect/PLAN.md`, mixes captured
+and uncaptured pairs and runs with `PLAN=capture_effect`. The stale rate rose in
+the first session and fell in the other two; the rise is unexplained.
+`results/JOURNAL_INTERVAL.md` reports all three.
+
+## Raw files
+
+Runs up to 28 December 2026 have their read logs in git. From 29 December on,
+`measurements/` and `captures/` stay out of git, and packet captures always
+have. `raw/FILES.csv` lists every raw file that is not in git, with its size and
+SHA-256 checksum. To copy them to another disk and check the copy:
+
+```bash
+scripts/backup_raw.sh /Volumes/<drive>/honours-mongodb-wars-raw
+```
+
+Never run `git clean` with `-x` or `-X` here: it deletes ignored files, and
+that is where the only copy of the raw files may be.
 
 ## Layout
 
@@ -181,6 +197,8 @@ wars/simulate.py     the predictor: commit chain and a simulated harness run
 wars/predict.py      predictor against the measurements, PREDICTOR.md
 wars/journal_test.py the journal test: prediction, and the check against it
 wars/captured_pairs.py  the follow-up with every run captured
+wars/capture_effect.py  does packet capture change the effect?
+wars/session_summary.py rebuild that session's main numbers from small files
 wars/plotting.py     ECDF helpers
 capture/             capture.sh, run_step1.sh, run_journal_test.sh
 tests/               test_pcap.py (synthetic capture), fake_capture.py,
